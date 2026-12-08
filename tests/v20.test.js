@@ -44,7 +44,13 @@ setTimeout(()=>{try{
  ev(`TA.xepick({dataset:{f:"${f1}"}})`);t("añadir lleva a Mi sesión",ev("XE.bt")==="se"&&ev("XP.bl.length")===1);
  t("«Repartir jugadores» es opcional (no se reparte solo)",!!d.querySelector('[data-t="xdgo"]')&&ev("XP.bl[0].dist")===null);
  ev(`TA.xdgo({dataset:{i:"0"}})`);t("reparto por nombre y posición",d.querySelectorAll(".xd-p").length>=15&&d.querySelectorAll(".xd-t").length>=2);
- const a=ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))");ev(`TA.xdmix({dataset:{i:"0"}})`);t("mezclar mantiene los tamaños",ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))")===a);
+ const a=ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))");ev(`TA.xdmix({dataset:{i:"0"}})`);
+ const vsq=ev(`(function(){const p=XP,f=famById("m_pa1"),c=xCounts(p),i=famInst(f,c.N,c.K);p.bl.push({id:uid(),ex:i.fid,n:i.n,min:i.min,nt:"",snap:i,dist:null});const b=p.bl[p.bl.length-1];b.dist=xdBuild(i,p,0);const h=xdVis(b)+xdWho(b);const r={svg:/<svg/.test(h),names:b.dist.teams[0].it.every(q=>h.indexOf(plById(q[0]).n.slice(0,8))>=0),dos:/aprieta al lateral izquierdo rival/.test(h),carr:/Cubre al lateral derecho rival/.test(h)};p.bl.pop();return JSON.stringify(r)})()`);
+ t("esquema con nombres y tarea por jugador (presión con un delantero)",vsq.indexOf("false")<0,vsq);
+ t("ni córners en activación ni al revés",ev(`xlList(21,3,"act","").every(x=>x.c==="Calentamiento")&&xlList(21,3,"abp","").every(x=>x.c==="ABP")&&xlList(21,3,"vue","").every(x=>x.c==="Vuelta a la calma")`));
+ t("enlace de vídeo por ejercicio",/youtube\.com\/results/.test(ev(`xVid(famInst(famById("m_mb352"),21,3))`)));
+ t("pizarra solo con 3-5-2 y 4-2-3-1",ev(`BSYSK().join()`)==="3-5-2,4-2-3-1"&&ev(`(function(){const b=pzBoard("pa1");return b.pts.filter(x=>x.k==="h").length===11&&b.pts.filter(x=>x.k==="r").length>=6&&b.ar.length===4})()`));
+ t("mezclar mantiene los tamaños",ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))")===a);
  ev(`TA.xdsw({dataset:{b:"0",ti:"0",ii:"0"}})`);ev(`TA.xdsw({dataset:{b:"0",ti:"1",ii:"0"}})`);t("intercambiar dos jugadores",ev("XP.bl[0].dist.teams[0].it.length")>0&&ev("XE.sw")===null);
  const gid=ev("XP.bl[0].dist.teams[0].it[0][0]");
  ev(`TA.xepl({dataset:{id:"${gid}"}})`);
