@@ -15,7 +15,7 @@ t("corner usa plantilla",!JSON.parse(r).err);
 r=ev(`JSON.stringify(aiLocal("   "))`);t("vacío da error",!!JSON.parse(r).err);
 ev(`TBD=newBoard("4-4-2");bdAuto(TBD)`);
 ev(`TA.bsys({dataset:{v:"4-3-3"}})`);t("cambia formación",ev("TBD.sys")==="4-3-3");
-const h=ev("tvPiz()");t("la pantalla muestra formaciones y la jugada",/data-v="4-4-2"/.test(h)&&/Cuéntale la jugada/.test(h));
+const h=ev("tvPiz()");t("la pantalla muestra formaciones y la jugada",/data-v="4-2-3-1"/.test(h)&&/data-v="3-5-2"/.test(h)&&!/data-v="4-4-2"/.test(h)&&/Cuéntale la jugada/.test(h));
 
 // IA en la nube simulada
 w.fetch=async(u,o)=>{w.__req=JSON.parse(o.body);return{ok:true,status:200,json:async()=>({nombre:"Prueba",frames:[{moves:{},arrows:[]},{moves:{[w.__req.fichas[0].id]:[10,10]},arrows:[{x1:1,y1:2,x2:3,y2:4,k:"p"}]}]})}};
