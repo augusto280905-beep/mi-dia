@@ -2,7 +2,7 @@
   "name": "aitxorapp",
   "private": true,
   "scripts": {
-    "test": "node tests/sync.test.js index.html && node tests/push.test.js index.html && node tests/calendar.test.js index.html supabase/push-send.ts && node tests/v181.test.js index.html && node tests/v189.test.js index.html && node tests/v19.test.js index.html"
+    "test": "node tests/sync.test.js index.html && node tests/push.test.js index.html && node tests/calendar.test.js index.html supabase/push-send.ts && node tests/v181.test.js index.html && node tests/v189.test.js index.html && node tests/v20.test.js index.html"
   },
   "devDependencies": {
     "jsdom": "^24.0.0"

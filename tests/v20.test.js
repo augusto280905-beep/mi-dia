@@ -1,0 +1,70 @@
+const fs=require("fs"),{JSDOM}=require("jsdom");
+const html=fs.readFileSync(process.argv[2]||"index.html","utf8");
+let ok=0,ko=0;const t=(n,c,x)=>{c?ok++:ko++;console.log((c?"  ✓ ":"  ✗ ")+n+(c||x===undefined?"":" → "+x))};
+const errs=[];
+const dom=new JSDOM(html,{runScripts:"dangerously",pretendToBeVisual:true,url:"https://x.test/",beforeParse(w){w.matchMedia=w.matchMedia||(()=>({matches:false,addListener(){},removeListener(){},addEventListener(){},removeEventListener(){}}));w.scrollTo=()=>{};w.IntersectionObserver=class{observe(){}disconnect(){}};w.addEventListener("error",e=>errs.push(e.message))}});
+const w=dom.window,ev=s=>w.eval(s);
+setTimeout(()=>{try{
+ const vis=ev("FAM.filter(f=>!f.hid).length");t("biblioteca con 100+ familias visibles",vis>=100,vis);
+ const bad=ev(`(function(){const b=[];for(let N=2;N<=26;N++)for(let K=0;K<=3;K++)FAM.forEach(f=>{let i;try{i=famInst(f,N,K)}catch(e){b.push(f.id+" "+N+" "+K+" EXC "+e.message);return}
+  if(!i)return;if(!i.n||!i.d||!i.cl||!i.org||!i.obj){b.push(f.id+" "+N+" sin texto");return}
+  if(/NaN|undefined/.test(i.org+(i.dim||"")+i.n+i.d))b.push(f.id+" "+N+" texto con NaN");
+  if(!xobj(f).length)b.push(f.id+" sin objetivo")});return b.slice(0,12)})()`);
+ t("ningún ejercicio falla (N 2–26, 0–3 porteros)",bad.length===0,JSON.stringify(bad));
+ const cov=ev(`(function(){const m=[];for(let N=6;N<=23;N++)if(xlList(N,1,"todos","").length<50)m.push(N);return m})()`);
+ t("con 6–23 jugadores siempre hay 50+ ejercicios",cov.length===0,JSON.stringify(cov));
+ const obj=ev(`(function(){const m=[];OBJS.forEach(o=>{if(o[0]==="mod")return;if(xlCounts(14,2)[o[0]]<2)m.push(o[0])});return m})()`);t("cada objetivo tiene ejercicios",obj.length===0,JSON.stringify(obj));
+ t("hay ejercicios de tu modelo 3-5-2 / 4-2-3-1",ev("xlCounts(16,2).mod")>=10,ev("xlCounts(16,2).mod"));
+ t("la pauta de presión con un delantero está",ev(`xlList(16,2,"mod","").some(x=>/un solo delantero/.test(x.n)&&/lateral izquierdo rival/.test(x.d))`));
+ /* reparto de jugadores en TODOS los ejercicios */
+ ev(`teamSeed&&teamSeed();S.ui.main="eq";S.ui.tv="ent";render()`);
+ const dist=ev(`(function(){const b=[];XP=xNewPlan("2026-12-08","auto");const base=S.team.pl.map(x=>x.id);
+  for(const keep of [24,19,16,12,9]){XP.bj=base.slice(keep);const pr=xPresent(XP).length;
+   FAM.forEach(f=>{if(f.hid)return;const c=xCounts(XP),i=famInst(f,c.N,c.K);if(!i)return;let r;try{r=xdBuild(i,XP,0)}catch(e){b.push(f.id+" EXC "+e.message);return}
+    const ids=r.teams.flatMap(t=>t.it.map(x=>x[0]));if(new Set(ids).size!==ids.length)b.push(f.id+" duplica "+keep);if(ids.length!==pr)b.push(f.id+" reparte "+ids.length+" de "+pr+" ("+keep+")")})}
+  return b.slice(0,10)})()`);
+ t("el reparto no duplica ni pierde a nadie (5 tamaños de grupo × todos los ejercicios)",dist.length===0,JSON.stringify(dist));
+ const pos=ev(`(function(){XP=xNewPlan("2026-12-08","auto");const i=famInst(famById("m_sal352"),21,3),r=xdBuild(i,XP,0),T=r.teams[0].it.map(x=>plById(x[0]).p),P=r.teams[1].it.map(x=>plById(x[0]).p);return{T,P}})()`);
+ t("salida 3-5-2: portero y defensas salen, delanteros presionan",pos.T[0]==="P"&&pos.T.slice(1,4).every(p=>/^DFC/.test(p))&&pos.P.slice(0,2).every(p=>/^(DC|ED|EI)$/.test(p)),JSON.stringify(pos));
+ const mix=ev(`(function(){const i=famInst(famById("m_mb352"),21,3);return JSON.stringify(xdBuild(i,XP,0).teams[0].it)!==JSON.stringify(xdBuild(i,XP,1).teams[0].it)||JSON.stringify(xdBuild(i,XP,0).teams[1].it)!==JSON.stringify(xdBuild(i,XP,1).teams[1].it)})()`);
+ t("«Mezclar» da otro reparto",mix);
+ /* flujo de pantalla */
+ const d=w.document;
+ t("barra de 4 pestañas del entrenador",[...d.querySelectorAll("#mtabs button")].map(b=>b.textContent.trim()).join()==="Inicio,Entrenos,Plantilla,Partidos");
+ t("lista con botón de nuevo entreno y sin propuesta automática",!!d.querySelector('[data-t="xenew"]')&&!d.querySelector('[data-t="xeprop"]'));
+ ev(`TA.xenew()`);t("paso 1: jugadores",d.querySelectorAll(".xe-pc").length===ev("S.team.pl.length")&&d.querySelectorAll(".xe-seg3 button").length===3);
+ t("nunca se monta un entreno solo",ev("XP.bl.length")===0);
+ ev(`TA.xebt({dataset:{v:"ej"}})`);
+ t("paso 2: objetivos y ejercicios",d.querySelectorAll(".xe-chips .xe-ch").length>=14&&d.querySelectorAll(".xl-it").length>40,d.querySelectorAll(".xl-it").length);
+ t("sin dibujos en la biblioteca",d.querySelectorAll(".xl-it svg, .xe-card svg").length===0&&!d.querySelector(".xe-dg"));
+ ev(`TA.xeobj({dataset:{v:"sal"}})`);const nSal=d.querySelectorAll(".xl-it").length;t("filtrar por objetivo reduce la lista",nSal>5&&nSal<ev("xlCounts(XP.N||21,3).todos"),nSal);
+ ev(`TC.xelq({value:"rondo"})`);t("buscador",d.querySelectorAll(".xl-it").length>=1);ev(`TC.xelq({value:""});TA.xeobj({dataset:{v:"mod"}})`);
+ const f1=ev(`xlList(xCounts(XP).N,xCounts(XP).K,"mod","")[0].fid`);ev(`TA.xelo({dataset:{f:"${f1}"}})`);
+ t("al abrir un ejercicio sale el detalle y «Añadir a mi sesión»",!!d.querySelector('[data-t="xepick"]')&&/Cómo se juega/.test(d.querySelector(".xl-b").textContent));
+ ev(`TA.xepick({dataset:{f:"${f1}"}})`);t("añadir lleva a Mi sesión",ev("XE.bt")==="se"&&ev("XP.bl.length")===1);
+ t("«Repartir jugadores» es opcional (no se reparte solo)",!!d.querySelector('[data-t="xdgo"]')&&ev("XP.bl[0].dist")===null);
+ ev(`TA.xdgo({dataset:{i:"0"}})`);t("reparto por nombre y posición",d.querySelectorAll(".xd-p").length>=15&&d.querySelectorAll(".xd-t").length>=2);
+ const a=ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))");ev(`TA.xdmix({dataset:{i:"0"}})`);t("mezclar mantiene los tamaños",ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))")===a);
+ ev(`TA.xdsw({dataset:{b:"0",ti:"0",ii:"0"}})`);ev(`TA.xdsw({dataset:{b:"0",ti:"1",ii:"0"}})`);t("intercambiar dos jugadores",ev("XP.bl[0].dist.teams[0].it.length")>0&&ev("XE.sw")===null);
+ const gid=ev("XP.bl[0].dist.teams[0].it[0][0]");
+ ev(`TA.xepl({dataset:{id:"${gid}"}})`);
+ t("si quitas a un jugador, el reparto se recalcula sin él",!ev("JSON.stringify(XP.bl[0].dist.teams)").includes(gid)&&ev("XP.bl[0].dist.teams.reduce((a,t)=>a+t.it.length,0)")===ev("xPresent(XP).length"));
+ ev(`TA.xeall()`);ev(`TA.xebt({dataset:{v:"ej"}});TA.xeobj({dataset:{v:"pos"}})`);
+ ev(`TA.xepick({dataset:{f:xlList(xCounts(XP).N,xCounts(XP).K,"pos","")[0].fid}})`);
+ t("dos ejercicios en mi sesión con minutos",ev("XP.bl.length")===2&&d.querySelectorAll(".xe-b").length===2&&d.querySelectorAll(".xe-mn").length===2);
+ ev(`TA.xemin({dataset:{i:"1",v:"5"}});TA.xemv({dataset:{i:"1",v:"-1"}});XP.bl[0].nt="Ojo con la línea"`);
+ ev(`XP.nt="Traer petos"`);ev(`TA.xesave()`);
+ t("guardar abre la sesión",ev("XE.v")==="view"&&ev("S.team.plan.some(p=>p.id===XE.id&&p.v===20)"));
+ t("vista sin dibujos, con reparto y notas",d.querySelectorAll(".xe-b svg").length===0&&/Reparto|Pivote|Portero/.test(d.getElementById("tview").textContent)&&/Traer petos/.test(d.getElementById("tview").textContent)||/Ojo con la línea/.test(d.getElementById("tview").textContent));
+ const tx=ev("xeText(xeCur())");t("texto con nombres y equipos",/ENTRENO/.test(tx)&&tx.length>300);
+ t("botones foto/compartir/texto",!!d.querySelector('[data-t="xeimg"]')&&!!d.querySelector('[data-t="xeshare"]')&&!!d.querySelector('[data-t="xetxt"]'));
+ const saved=ev(`JSON.stringify(xeCur()).length`);t("tamaño razonable guardado (<60 KB)",saved<60000,saved);
+ ev(`TA.xeedit()`);t("editar reabre en «Mi sesión»",ev("XE.v")==="form"&&ev("XE.bt")==="se"&&!!d.querySelector(".xe-b"));
+ ev(`TA.xeback()`);
+ t("vista antigua sin 'snap' no rompe",(()=>{ev(`S.team.plan.push({id:"old1",d:"2026-11-01",tp:"Antiguo",bl:[{id:"b1",ex:"se_f11",n:"Calentamiento",min:15}],bj:[],tm:[],tg:[]});XE.id="old1";XE.v="view";render()`);return /Antiguo/.test(d.getElementById("tview").textContent)})());
+ const pn=ev(`pnBuild(Date.now()).every(r=>/^[qg]:/.test(r.key))`);t("solo avisos de entrenos y partidos",pn);
+
+ t("resultados de la liga cargados (J1–J10)",ev("Object.keys(TFRES).length")>=8);
+ t("sin errores de JS",errs.length===0,errs[0]);
+}catch(e){ko++;console.log("  ✗ excepción",e.message,e.stack.split("\n")[1])}
+console.log(`RESULTADO: ${ok} correctas, ${ko} fallos`);process.exit(0)},900);

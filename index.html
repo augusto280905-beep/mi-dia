@@ -871,6 +871,58 @@ header.phd{color:#fff;border-radius:22px;padding:18px 16px;min-height:120px;disp
 .xe-stp{background:var(--inp);border-radius:12px;padding:8px 10px}.xe-stp small{display:block;color:var(--mu);font-size:.72rem}.xe-stp div{display:flex;align-items:center;justify-content:space-between;margin-top:4px}.xe-stp b{font-size:1.3rem}.xe-stp button{width:42px;height:42px;border-radius:50%;border:1px solid var(--bd);background:var(--card);font-size:1.2rem;color:var(--tx)}.xe-stp button:disabled{opacity:.3}
 .xe-lc{padding:10px}.xe-lh{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;background:none;border:0;text-align:left;color:var(--tx);padding:0}.xe-lt{display:flex;flex-direction:column;gap:3px;min-width:0}.xe-lt small{color:var(--mu);font-size:.76rem}
 .xe-lc .xe-b{margin:10px 0 0;border-left-width:4px}
+/* v20: estética plana, pensada para trabajar (azul del club + dorado) */
+:root,body,body[data-area],body[data-area=eq],body[data-area=home],body[data-area=org],body[data-area=dep]{--bg:#F5F6F8;--card:#fff;--tx:#14202E;--mu:#5B6776;--bd:#D9DEE6;--inp:#EDF0F4;--ac:#1F4E8C;--onac:#fff;--ac2:#E6EEF8;--gold:#C9962B;--sh:none;--fh:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--c-eq:#1F4E8C;--tabc:#1F4E8C}
+@media (prefers-color-scheme:dark){:root,body,body[data-area],body[data-area=eq],body[data-area=home],body[data-area=org],body[data-area=dep]{--bg:#0E141C;--card:#16202C;--tx:#EAF0F7;--mu:#9AA8BA;--bd:#263243;--inp:#0F1822;--ac:#6FA2E5;--onac:#0E141C;--ac2:#1B2A3F;--gold:#E0B04A;--tabc:#6FA2E5}}
+body{background:var(--bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{padding:10px 12px 96px;max-width:720px}
+.brand{display:none!important}
+h1{font-family:inherit;font-size:1.3rem;font-weight:800;letter-spacing:0;text-transform:none}
+.hhead{background:var(--card)!important;color:var(--tx)!important;border:0;border-bottom:3px solid var(--gold);border-radius:0!important;box-shadow:none!important;margin:-10px -12px 12px!important;padding:14px 14px 10px!important;min-height:0}
+.hhead h1{color:var(--tx)!important;font-size:1.3rem!important}.hhead .sub{color:var(--mu)!important;font-size:.82rem}
+.hhead .ic,.hhead button{background:var(--inp)!important;color:var(--tx)!important;border-radius:8px!important}
+#mtabs{left:0!important;right:0!important;bottom:0!important;border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;padding:0 0 env(safe-area-inset-bottom,0)!important;background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+#mtabs button{border-radius:0!important;padding:10px 0 8px!important;font-size:.72rem!important;font-weight:600;color:var(--mu)!important;background:none!important;border-top:3px solid transparent!important}
+#mtabs button.on{color:var(--ac)!important;background:var(--ac2)!important;border-top-color:var(--gold)!important}
+.htile{border-radius:10px!important;box-shadow:none!important;min-height:92px}.htile::after{display:none}.htile .hic{border-radius:8px;background:var(--ac2);color:var(--ac)}.htile b{font-family:inherit;font-size:1rem;text-transform:none;letter-spacing:0}
+.hero2,.hero2.alt{background:var(--ac)!important;border-radius:10px!important;box-shadow:none!important}.hero2::after{display:none}
+.xe-card,.xe-b,.xl-it,.xe-sc{border-radius:10px!important;box-shadow:none}
+.xe-pri,.xe-gh,.xe-ch,.xe-pc,.xe-tb button,.xe-seg3 button{border-radius:8px}
+.xe-ch,.xe-pc{border-radius:99px}
+.xe-pri{background:var(--ac);color:var(--onac)}
+.xe-sd{background:var(--ac);border-radius:8px}
+/* pasos del entreno */
+.xe-top{position:sticky;top:0;z-index:4;margin:-10px -12px 12px;border-radius:0!important;border-width:0 0 1px 0;padding:10px 12px}
+.xe-seg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.xe-seg3 button{background:var(--inp);border:1px solid var(--bd);padding:9px 4px;font-size:.8rem;font-weight:600;color:var(--tx);min-height:42px}
+.xe-seg3 button i{font-style:normal;background:var(--gold);color:#14202E;border-radius:99px;padding:1px 7px;font-size:.72rem;margin-left:3px}
+.xe-seg3 button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+.xe-ch i{font-style:normal;color:var(--mu);font-size:.72rem;margin-left:4px}.xe-ch.on i{color:inherit;opacity:.8}
+/* biblioteca */
+.xl-it{background:var(--card);border:1px solid var(--bd);margin-bottom:8px;overflow:hidden}
+.xl-it.open{border-color:var(--ac)}
+.xl-h{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;text-align:left;color:var(--tx);padding:12px;min-height:56px}
+.xl-t{flex:1;min-width:0}.xl-t b{display:block;font-size:.95rem;line-height:1.25}.xl-t small{display:block;color:var(--mu);font-size:.76rem;margin-top:2px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.xl-n{background:var(--gold);color:#14202E;border-radius:99px;min-width:22px;text-align:center;font-weight:800;font-size:.75rem;padding:2px 6px}.xl-c{color:var(--mu);font-size:1.1rem}
+.xl-b{padding:2px 12px 12px;border-top:1px solid var(--bd)}
+.xl-ob{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 6px}.xl-ob span{font-size:.7rem;font-weight:600;background:var(--ac2);color:var(--ac);border-radius:99px;padding:3px 9px}
+.xe-r b{color:var(--ac)}.xe-p b{color:var(--ac)}
+/* ejercicio en mi sesión */
+.xe-n{background:var(--ac);border-radius:8px;width:32px;height:32px}
+.xe-b{border-left-width:5px}
+.xe-mn{margin-left:auto;display:flex;align-items:center;gap:4px}.xe-mn button{width:36px;height:36px;border-radius:8px;background:var(--inp);border:1px solid var(--bd);color:var(--tx);font-size:1.1rem}.xe-mn b{min-width:38px;text-align:center}
+.xe-bn{width:100%;margin-top:10px}
+.xe-tb .xe-del{color:var(--hi)}
+/* reparto */
+.xd-go{margin-top:10px;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.xd-go small{color:var(--mu);font-size:.76rem}
+.xd{margin-top:10px;border-top:1px dashed var(--bd);padding-top:10px}
+.xd-h{display:flex;justify-content:space-between;align-items:center;gap:8px}.xd-h span{display:flex;gap:6px}.xd-h .xe-gh{min-height:36px;padding:6px 11px}
+.xd-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.xd-t{border-top:5px solid var(--tc);background:var(--inp);border-radius:8px;padding:8px}
+.xd-t h5{margin:0 0 6px;font-size:.84rem}.xd-t h5 small{color:var(--mu);font-weight:400}
+.xd-p{display:flex;justify-content:space-between;align-items:baseline;gap:6px;width:100%;background:var(--card);border:1px solid var(--bd);border-radius:6px;padding:7px 8px;margin-bottom:4px;color:var(--tx);text-align:left;font-size:.86rem;min-height:36px}
+.xd-p i{font-style:normal;color:var(--mu);font-size:.68rem}.xd-p.on{outline:2px solid var(--gold)}.xd-p.ro{min-height:0;padding:5px 8px}
+
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="sav"><i class="ring"></i><img src="data:image/jpeg;base64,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" alt=""></div><svg class="spl" viewBox="0 0 120 20"><polyline class="ln" points="4,12 34,12 42,4 52,17 60,8 66,12 116,12" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Aitxorapp</b><span>Entrenador de juveniles</span></div>
 
@@ -5119,7 +5171,7 @@ function rondoDg(a,d,s){const P=perim(s,s,a,s*.15),c=s/2,e=[];P.forEach((p,i)=>e
  for(let i=0;i<d;i++){const an=i*2*Math.PI/Math.max(1,d)+.6,rr=d===1?0:s*.14;e.push(["p",xr1(c+Math.cos(an)*rr),xr1(c+Math.sin(an)*rr),1,""])}
  e.push(["b",xr1(P[0][0]+.3),xr1(P[0][1]+.9)]);e.push(["pa",P[0][0],P[0][1],P[1][0],P[1][1]]);if(a>3)e.push(["pa",P[1][0],P[1][1],P[Math.min(a-1,3)][0],P[Math.min(a-1,3)][1]]);
  [[0,0],[s,0],[0,s],[s,s]].forEach(c=>e.push(["c",c[0],c[1]]));return{w:s,h:s,e}}
-function rondoPick(N,small){let best=null;RONDOS.forEach(([a,d],i)=>{const sz=a+d,q=pickGroups(N,sz,small?3:3,Math.max(1,Math.floor(sz/2)));if(!q)return;const sc=q.sp*10+i+(q.g>1?0:0);if(!best||sc<best.sc)best={a,d,q,sc,sz}});
+function rondoPick(N,small,only){let best=null;RONDOS.forEach(([a,d],i)=>{if(only&&(a!==only[0]||d!==only[1]))return;const sz=a+d,q=pickGroups(N,sz,small?3:3,Math.max(1,Math.floor(sz/2)));if(!q)return;const sc=q.sp*10+i+(q.g>1?0:0);if(!best||sc<best.sc)best={a,d,q,sc,sz}});
  if(!best)return null;const{a,d,q}=best,s=Math.max(8,Math.round((a*2.3+d*1.2)/1)),sd=s;
  best.mk=()=>({n:`Rondo ${a} contra ${d}`,min:15,int:1,org:orgG(q.g,`${a+d} (${a} fuera y ${d} dentro)`,q.sp),dim:dimTxt(sd,sd)+" por grupo",mat:"Conos, petos y 1 balón por grupo",
   obj:"Pase orientado, apoyos y presión tras pérdida",d:`Los ${a} de fuera mantienen el balón; ${d===1?"el de dentro presiona":"los "+d+" de dentro presionan"}. Si roban o el balón sale, cambia con quien perdió el balón. Contar pases seguidos (récord del grupo).`,
@@ -5237,7 +5289,7 @@ fam("f_reb","Finalización","fin",["fin","mix"],1,(N)=>{if(N<4)return null;const
  dg:{w,h,e:[["g",w,h/2,"e"],["p",w-1.5,h/2,3,"P"],["p",22,6,0,"A"],["p",18,24,0,"B"],["b",22.8,6.5],["sh",23,8,w-1,13],["ru",19,23,31,15],["t",16,15,"E"],["p",15,15,4,""]]}}});
 
 /* ================= JUEGO ================= */
-const JS=(id,ph,tags,gk,title,o)=>fam(id,"Juego",ph,tags,gk,(N)=>{const s=pickSides(N,o.sides);if(!s)return null;const[w,h]=dimFor(2*s.t*s.g,o.m2||110);return o.mk(s,w,h,N)});
+const JSO={};const JS=(id,ph,tags,gk,title,o)=>{JSO[id]={ph,tags,gk,title,o};return fam(id,"Juego",ph,tags,gk,(N)=>{const s=pickSides(N,o.sides);if(!s)return null;const[w,h]=dimFor(2*s.t*s.g,o.m2||110);return o.mk(s,w,h,N)})};
 JS("j_ssg","jue",["pos","pre","tec","mix","trf","fin"],0,"",{sides:{tmin:3,tmax:8,tpref:[4,5,3,6,7,8],gmax:3,fmax:2},m2:100,mk:(s,w,h)=>({n:`Juego reducido ${s.t} contra ${s.t}${s.g>1?` (${s.g} campos)`:""}`,min:15,int:3,org:`${s.g>1?s.g+" partidos simultáneos":"1 partido"} de ${s.t} contra ${s.t}${s.f?` + ${pl(s.f,"relevo")}`:""} con 2 mini-porterías por campo`,dim:dimTxt(w,h)+(s.g>1?" por campo":""),mat:"Conos, petos, mini-porterías, balones",
  obj:"Tomar decisiones con el máximo de toques de balón",d:`Partidos de ${s.t} contra ${s.t} en campo reducido, sin portero, con mini-porterías. Bloques de 3-4 minutos con 1-2 de descanso. Gol válido desde cualquier zona.`,
  cl:"Dar apoyos cortos y profundos. Pase y movimiento. Al perder, reacción inmediata. Comunicar.",v:"Campo más grande = más carga (Clemente 2023); a 2 toques; gol solo tras 3 pases.",src:S_SSG,
@@ -5518,7 +5570,7 @@ function xeLib(){const L0=XE.lib,n=xeNz(L0.q);let L=[];FAM.forEach(f=>{if(L0.c!=
 /* ---------- Vista principal ---------- */
 tvEnt=function(){if(XE.v==="form"&&XP)return xeForm();if(XE.v==="view"){const p=xeCur();if(p)return xeView(p);XE.v="list"}if(XE.v==="lib")return xeLib();XE.v="list";return xeList()};
 /* ---------- Acciones ---------- */
-const xeGo=(v,id)=>{XE.v=v;if(id!==undefined)XE.id=id;XE.alt=null;XE.pk=false;XE.arm="";window.scrollTo(0,0);render()};
+let xeGo=(v,id)=>{XE.v=v;if(id!==undefined)XE.id=id;XE.alt=null;XE.pk=false;XE.arm="";window.scrollTo(0,0);render()};
 TA.xenew=()=>{XP=xNewPlan(nextTrainDay(today()),"auto");XP.d=nextTrainDay(today());XP.dur=tdur(XP.d);xeGo("form")};
 TA.xeopen=b=>{XP=null;xeGo("view",b.dataset.id)};
 TA.xeback=()=>{XP=null;xeGo("list")};
@@ -5622,8 +5674,290 @@ const _pnui19=pnUi;pnUi=function(){_pnui19();const el=$("pnc");if(!el)return;
 
 const _rt19=renderTeam;renderTeam=function(){_rt19();if(S.ui.tv==="ent")$("tnav").innerHTML=""};
 
+
+
+
+
+/* ===== v20a: el entrenador elige — biblioteca por objetivos, variantes, modelo del club y reparto de jugadores ===== */
+const OBJS=[
+ ["mod","Mi modelo 3-5-2 / 4-2-3-1","Ejercicios con las posiciones de tu equipo"],
+ ["act","Activación","Calentar, movilidad, activar con balón"],
+ ["tec","Técnica individual","Control, pase, conducción, golpeo, regate"],
+ ["pos","Posesión y juego de posición","Rondos, superioridades, zonas"],
+ ["sal","Salida de balón","Construir desde el portero ante presión"],
+ ["pre","Presión y recuperación","Presión tras pérdida, presión alta y media"],
+ ["def","Defender","1v1, líneas, bloque medio y bajo"],
+ ["trf","Transiciones","Robo y ataque rápido, pérdida y repliegue"],
+ ["fin","Ataque y finalización","Combinar, centrar, rematar, 1v1 con portero"],
+ ["abp","Balón parado","Córners, faltas, saques, penaltis"],
+ ["jue","Juegos y partidos","Juegos reducidos y partidos condicionados"],
+ ["fis","Físico y prevención","Fuerza, velocidad, FIFA 11+, nórdicos"],
+ ["por","Porteros","Trabajo específico de portero"],
+ ["vue","Vuelta a la calma","Final suave de la sesión"]];
+const OBJN=Object.fromEntries(OBJS.map(o=>[o[0],o[1]]));
+function xobj(f){const o=new Set((f.tags||[]).filter(t=>t!=="mix"&&t!=="tac"));if(f.c==="Juego")o.add("jue");if(f.c==="Porteros")o.add("por");if(f.c==="Vuelta a la calma")o.add("vue");if(f.c==="Calentamiento")o.add("act");if(f.mod)o.add("mod");
+ if(f.c==="Física"||f.c==="Físico")o.add("fis");return OBJS.map(x=>x[0]).filter(k=>o.has(k))}
+
+/* ---------- variantes de formato (rondos y juegos reducidos) ---------- */
+RONDOS.forEach(([a,d])=>fam("p_rondo_"+a+"_"+d,"Posesión","pos",["pos","pre","sal","def"],0,(N)=>{const r=rondoPick(N,false,[a,d]);return r?r.mk():null}));
+(f=>{f&&(f.hid=1)})(FAM.find(f=>f.id==="p_rondo"));
+const JSV=(base,t,sfx)=>{const b=JSO[base];if(!b)return;const o=Object.assign({},b.o,{sides:Object.assign({},b.o.sides,{tmin:t,tmax:t,tpref:[t]})});JS(base+"_"+sfx,b.ph,b.tags,b.gk,b.title,o)};
+[3,4,5,6,7,8].forEach(t=>JSV("j_ssg",t,"v"+t));[3,4,5,6].forEach(t=>JSV("j_2t",t,"v"+t));[4,5,6,7,8].forEach(t=>JSV("j_sgk",t,"v"+t));[3,4,5].forEach(t=>JSV("j_4p",t,"v"+t));[4,5,6].forEach(t=>JSV("j_lin",t,"v"+t));[3,4,5].forEach(t=>JSV("j_com",t,"v"+t));
+["j_ssg","j_sgk","j_2t","j_4p","j_lin","j_com"].forEach(id=>{const f=FAM.find(x=>x.id===id);if(f)f.hid=1});
+
+/* ---------- modelo del club: 3-5-2 (principal) y 4-2-3-1 ---------- */
+const S_MOD="Estructura de tu equipo (3-5-2 principal, 4-2-3-1 alternativo), tal como la has explicado. La tarea es un formato clásico y su organización es criterio propio.";
+const L352=[["DFCI","Central izq."],["DFCD","Central der."],["DFCD","Central"],["LI","Carril izq."],["LD","Carril der."],["MCD","Pivote"],["MC","Pivote"],["MCO","Mediapunta"],["DC","Delantero"],["DC","Delantero"]];
+const L4231=[["LD","Lateral der."],["DFCD","Central der."],["DFCI","Central izq."],["LI","Lateral izq."],["MCD","Pivote"],["MC","Pivote"],["ED","Extremo der."],["MCO","Mediapunta"],["EI","Extremo izq."],["DC","Delantero"]];
+const GKS=[["P","Portero"]];
+const xpk=(L,codes)=>{const u=L.slice(),o=[];codes.forEach(c=>{const i=u.findIndex(x=>x[0]===c);if(i>=0)o.push(u.splice(i,1)[0])});return o};
+const XM=(id,tags,gk,need,mk)=>{const f=fam(id,"Mi modelo","mod",tags.concat(["mix"]),gk,(Ne,K)=>{if(Ne<need)return null;const o=mk(Ne,K);return o?Object.assign({int:2,min:20,mat:"Conos, petos, porterías y balones",src:S_MOD,v:""},o):null});FAM[FAM.length-1].mod=1};
+XM("m_sal352",["sal","pos","pre"],1,10,(Ne)=>({n:"Salida de balón en 3-5-2 contra 2 delanteros y mediapunta",org:"Sale tu 3-5-2: portero, 3 centrales, 2 carriles y 2 pivotes. Presionan 2 delanteros y 1 mediapunta (y 2 medios si hay jugadores).",dim:"Medio campo: 55×45 m",
+ obj:"Superar la presión de 3 con los 3 centrales y encontrar a los pivotes entre líneas",d:"El portero y los 3 centrales inician ante la presión. El central del lado libre conduce o abre al carrilero; los pivotes se ofrecen entre líneas para girar. Si se supera la presión, finalizan en una portería pequeña al otro lado; si roban, el rival ataca esa portería. 6-8 repeticiones y se rota.",
+ cl:"Central con balón: conducir hasta que el delantero salga y soltar. Pivotes: un paso hacia el balón y otro fuera de la sombra del delantero. Carrileros: altura y amplitud para fijar al lateral rival.",v:"Prohibido el pase largo; o permitirlo solo al carrilero; presión de 2 en lugar de 3.",
+ roles:[{nm:"Sale (3-5-2)",col:0,slots:GKS.concat(xpk(L352,["DFCI","DFCD","DFCD","LI","LD","MCD","MC"]))},{nm:"Presionan",col:1,slots:xpk(L352,["DC","DC","MCO"]),fill:1,max:2}]}));
+XM("m_sal4231",["sal","pos","pre"],1,10,(Ne)=>({n:"Salida de balón en 4-2-3-1 contra 4 presionadores",org:"Sale tu 4-2-3-1: portero, 4 defensas y 2 pivotes. Presionan delantero, mediapunta y 2 extremos (más los que sobren).",dim:"Medio campo: 55×45 m",
+ obj:"Salir con 2 centrales + portero + pivotes superando una presión alta de 4",d:"El portero, los 2 centrales y los laterales inician. Los pivotes bajan o se abren para dar una línea de pase; los laterales se ofrecen por fuera. Al superar la presión se juega a una portería pequeña; si roban, el rival ataca la contraria.",
+ cl:"Pivote baja a recibir en el hueco entre presionadores. El lateral sube solo si hay cobertura. Portero participa como un jugador más.",v:"Un presionador menos; limitar a 3 toques.",
+ roles:[{nm:"Sale (4-2-3-1)",col:0,slots:GKS.concat(xpk(L4231,["LD","DFCD","DFCI","LI","MCD","MC"]))},{nm:"Presionan",col:1,slots:xpk(L4231,["DC","MCO","ED","EI"]),fill:1,max:2}]}));
+XM("m_mb352",["def","pre","pos"],1,14,(Ne)=>({n:"Bloque medio en 3-5-2 contra equipo que construye",min:25,org:"Tu 3-5-2 en bloque medio frente a un rival que circula el balón (con portero). Delantero en la punta del círculo central; el central, entre el área y el centro del campo.",dim:"Medio campo largo: 60×50 m",
+ obj:"Mantener las distancias entre líneas y los pasillos cerrados en bloque medio",d:"El rival intenta progresar. Tu equipo se coloca en 3-5-2 con la línea de 3 entre el área y el centro del campo y el delantero en la punta del círculo central. Se presiona cuando el balón entra al pasillo marcado (disparador). Al recuperar, se pasa a un delantero o a una portería pequeña.",
+ cl:"Distancia entre líneas de 10-15 m. Carrileros: cerrar dentro o salir según el lado del balón. Pivotes: vigilar el pase interior. Comunicar los disparadores de presión.",v:"Rival con un jugador más; añadir un disparador distinto cada serie.",
+ roles:[{nm:"Tu equipo (bloque medio 3-5-2)",col:0,slots:GKS.concat(L352)},{nm:"Rival (construye)",col:1,fill:1,max:10}]}));
+XM("m_bb4231",["def","trf"],1,14,(Ne)=>({n:"Bloque bajo en 4-2-3-1 contra ataque posicional",min:25,org:"Tu 4-2-3-1 defiende cerca de tu área contra un rival que ataca con balón (con portero).",dim:"Medio campo: 55×50 m, desde la línea del área",
+ obj:"Defender el área y los pasillos con dos líneas de 4 compactas y salir al contraataque",d:"El rival ataca en posicional. Tu equipo se coloca en dos líneas muy juntas delante de tu área, con el delantero cerca del mediapunta. Al robar, el delantero y los extremos salen rápido a una portería pequeña al otro lado.",
+ cl:"Línea de 4 corta y comunicada; cerrar el pasillo central; pivotes protegen la frontal; extremos bajan a defender hasta el lateral.",v:"Añadir centros del rival; limitar el tiempo del rival a 20 segundos.",
+ roles:[{nm:"Tu equipo (bloque bajo 4-2-3-1)",col:0,slots:GKS.concat(L4231)},{nm:"Rival (ataca)",col:1,fill:1,max:10}]}));
+XM("m_pa2",["pre","trf"],1,14,(Ne)=>({n:"Presión alta a pares en 3-5-2",min:25,org:"Tu 3-5-2 presiona la salida del rival (con portero) emparejando por parejas: delanteros con centrales, y carrileros y pivotes con los receptores.",dim:"Campo del rival: 60×50 m",
+ obj:"Coordinar una presión alta emparejando y cerrando las opciones de pase",d:"El rival sale desde su portero. Los dos delanteros presionan a los centrales, el mediapunta tapa al pivote, los carrileros suben a los laterales y los pivotes se emparejan. Al robar, se finaliza en 6 segundos.",
+ cl:"Salir todos a la vez cuando el balón sale del portero. Cuerpo cerrando el pase interior. El central de tu línea de 3 sube con la presión.",v:"Rival con un jugador más; presión solo cuando pasa a banda.",
+ roles:[{nm:"Presionan (3-5-2)",col:0,slots:GKS.concat(L352)},{nm:"Rival (sale)",col:1,fill:1,max:10}]}));
+XM("m_pa1",["pre","trf"],1,14,(Ne)=>({n:"Presión alta con un solo delantero fijando a los dos centrales",min:25,org:"Tu 3-5-2 presiona con un delantero para los dos centrales rivales; el otro delantero aprieta a un lateral y los carrileros cubren a los suyos. Rival con portero.",dim:"Campo del rival: 60×50 m",
+ obj:"Presionar sin ir a pares para dejar a la defensa en superioridad",d:"Pauta de tu equipo: un delantero fija a los dos centrales; el segundo delantero aprieta al lateral izquierdo rival; tu carrilero izquierdo cubre al lateral derecho rival y tu carrilero derecho cubre al extremo izquierdo rival. Así la defensa se queda con un jugador más. Al robar, ataque directo a portería.",
+ cl:"El delantero solo corre en curva para tapar el pase entre centrales. El segundo delantero llega a tiempo al lateral. Los carrileros ajustan la altura según el balón.",v:"Cambiar el lado de la presión cada serie; rival que juega largo.",src:"Pauta de presión de tu equipo, explicada por el entrenador. El formato de ejercicio es criterio propio.",
+ roles:[{nm:"Presionan (3-5-2)",col:0,slots:GKS.concat(L352)},{nm:"Rival (sale)",col:1,fill:1,max:10}]}));
+XM("m_trf352",["trf","fin"],1,14,(Ne)=>({n:"Transición defensa-ataque con dos delanteros",org:"Tu 3-5-2 defiende con balón rival y, al robar, ataca rápido con los dos delanteros, el mediapunta y los carrileros. Rival con portero.",dim:"Campo entero reducido: 60×50 m",
+ obj:"Salir rápido tras recuperar con el equipo en 3-5-2",d:"El rival ataca y tu equipo defiende. Al robar, el pase va al mediapunta o a un delantero; los carrileros suben en carrera y se finaliza en menos de 8 segundos.",
+ cl:"Primer pase hacia delante. Los delanteros tienen que estar listos entre líneas. Carrileros: salir en carrera cuando se roba.",v:"Contar solo los goles en 8 segundos; rival que ataca por una banda.",
+ roles:[{nm:"Tu equipo (3-5-2)",col:0,slots:GKS.concat(L352)},{nm:"Rival (ataca)",col:1,fill:1,max:10}]}));
+XM("m_car",["fin","pos"],1,10,(Ne)=>({n:"Finalización con carrileros: centros a dos delanteros y mediapunta",org:"Ataque: 2 carrileros, 2 delanteros, mediapunta y un pivote. Defienden 3 centrales + portero (y los que sobren).",dim:"Zona de ataque: 40×40 m con portería",
+ obj:"Llegar por los carriles, centrar y atacar el área con tres rematadores",d:"El pivote da al carrilero; este conduce y centra mientras los dos delanteros atacan primer y segundo palo y el mediapunta llega desde atrás. 6 centros por lado y se rota.",
+ cl:"Delanteros: cruzarse y atacar el balón. Mediapunta: llegar a la frontal. Carrileros: levantar la cabeza antes de centrar.",v:"Dar un defensor más; centro raso al punto de penalti.",
+ roles:[{nm:"Ataque",col:0,slots:xpk(L352,["LI","LD","DC","DC","MCO","MC"])},{nm:"Defienden",col:1,slots:GKS.concat(xpk(L352,["DFCI","DFCD","DFCD"])),fill:1,max:3}]}));
+XM("m_5d",["def","trf"],1,10,(Ne)=>({n:"Defensa de cinco: 3 centrales y 2 carriles contra 3 atacantes",org:"Defienden 3 centrales, 2 carrileros y 2 pivotes con portero. Atacan 2 delanteros y 1 mediapunta (y los que sobren).",dim:"Medio campo: 45×40 m",
+ obj:"Coordinar la línea de 5 y la cobertura de los centrales frente a 3 atacantes",d:"Los atacantes combinan para romper la línea. La defensa se mueve en bloque; el central cercano salta y los otros cubren; los carrileros cierran dentro si el balón está en el lado contrario.",
+ cl:"Comunicación del central del medio. Salto y cobertura. Carrilero del lado débil cierra al palo lejano.",v:"Un atacante más; juego de los carriles de fuera.",
+ roles:[{nm:"Defienden (3-5-2)",col:0,slots:GKS.concat(xpk(L352,["DFCI","DFCD","DFCD","LI","LD","MCD","MC"]))},{nm:"Atacan",col:1,slots:xpk(L352,["DC","DC","MCO"]),fill:1,max:2}]}));
+XM("m_pivo",["pos","sal"],0,9,(Ne)=>({n:"Juego entre líneas: pivotes y mediapunta contra bloque medio",org:"Tus 2 pivotes, mediapunta y 3 centrales contra 4 o 5 defensores en bloque medio.",dim:"35×30 m",
+ obj:"Recibir entre líneas y girar con los pivotes y el mediapunta",d:"Los 3 centrales y los pivotes buscan al mediapunta entre las líneas rivales. Cuando recibe, gira o descarga al tercer hombre. 6 minutos con 2 de pausa.",
+ cl:"Perfilarse antes de recibir. El mediapunta pide el balón al pie y se gira. Los pivotes ocupan el hueco que deja.",v:"Un defensor menos; tiempo para dar el pase.",
+ roles:[{nm:"Con balón",col:0,slots:xpk(L352,["MCD","MC","MCO","DFCI","DFCD","DFCD"])},{nm:"Defienden",col:1,fill:1,max:5}]}));
+XM("m_cam352",["pos","sal"],1,14,(Ne)=>({n:"Cambio de orientación con carrileros",org:"Tu 3-5-2 con balón contra un rival que defiende en bloque medio (con portero): los carrileros reciben cambios de orientación.",dim:"Campo 60×45 m",
+ obj:"Mover al rival de lado a lado y atacar el lado débil con los carrileros",d:"Se atrae al rival a un lado con los centrales y pivotes y se cambia al carrilero contrario, que ataca con ventaja.",
+ cl:"Cambiar con pase tenso; el carrilero débil ancho y alto; los delanteros fijan a los centrales.",v:"Cambio solo desde el central; marcar solo si hay cambio antes.",
+ roles:[{nm:"Con balón (3-5-2)",col:0,slots:GKS.concat(L352)},{nm:"Defienden",col:1,fill:1,max:10}]}));
+XM("m_ajus",["pos","def"],1,14,(Ne)=>({n:"Ajuste del 3-5-2 al 4-2-3-1 durante el juego",org:"Tu equipo empieza en 3-5-2 y, a la señal, pasa a 4-2-3-1. Rival con portero.",dim:"Campo 60×50 m",
+ obj:"Cambiar de sistema en el partido sin perder la estructura",d:"Se juega 5 minutos en 3-5-2; a la señal el carrilero izquierdo y el derecho bajan a lateral, el mediapunta queda entre líneas, y uno de los 3 centrales pasa a pivote. Repetir ida y vuelta.",
+ cl:"Cada jugador debe saber a qué posición pasa. Hablarlo antes de empezar. Repetir con la señal en distintos momentos.",v:"Cambio al perder el balón; cambio por la banda.",
+ roles:[{nm:"Tu equipo (3-5-2 → 4-2-3-1)",col:0,slots:GKS.concat(L352)},{nm:"Rival",col:1,fill:1,max:10}]}));
+
+/* ---------- reparto de jugadores ---------- */
+const XSIM={DFCD:{DFCI:1,LD:2,MCD:3,MC:4},DFCI:{DFCD:1,LI:2,MCD:3,MC:4},LD:{LI:1,ED:2,DFCD:2,MC:3,MCD:3,EI:3},LI:{LD:1,EI:2,DFCI:2,MC:3,MCD:3,ED:3},
+ MCD:{MC:1,MCO:2,DFCD:3,DFCI:3},MC:{MCD:1,MCO:1,LD:3,LI:3,ED:3,EI:3},MCO:{MC:1,ED:2,EI:2,DC:2,MCD:2},ED:{EI:1,DC:2,MCO:2,LD:2,MC:3},EI:{ED:1,DC:2,MCO:2,LI:2,MC:3},DC:{ED:2,EI:2,MCO:2}};
+const xcost=(slot,pp)=>slot===pp?0:slot==="P"?(pp==="P"?0:6):pp==="P"?9:((XSIM[slot]&&XSIM[slot][pp])||(posGroup(slot)===posGroup(pp)?3:5));
+const xmult=i=>{const m=/(\d+) (?:grupos|campos|partidos simult)/.exec((i.org||"")+" "+(i.n||""));return Math.max(i.par||1,m?+m[1]:1)};
+function xdTeams(inst){
+ if(inst.roles)return inst.roles.map(r=>Object.assign({},r));
+ const c=[0,0,0,0];((inst.dg&&inst.dg.e)||[]).forEach(e=>{if(e[0]==="p"){const k=e[3]==null?4:e[3];if(k<4)c[k]++}});
+ const mu=xmult(inst),o=[];
+ for(let g=0;g<mu;g++)[0,1,2,3].forEach(k=>{if(!c[k])return;o.push({nm:(mu>1?"Campo "+(g+1)+" · ":"")+XNAME[k].replace(/^./,x=>x.toUpperCase()),col:k,n:c[k],gk:k===3})});
+ return o}
+function xdBuild(inst,p,seed){
+ const rnd=xrng((p.id||"x")+"|"+inst.fid+"|"+(seed||0)),pr=xPresent(p).map(x=>[rnd(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+ const T=xdTeams(inst),out=T.map(t=>({nm:t.nm,col:t.col,it:[]})),used=new Set(),slots=[];
+ T.forEach((t,ti)=>(t.slots||[]).forEach(s=>slots.push({ti,c:s[0],l:s[1],done:0})));
+ for(;;){let bs=null,bp=null,bc=99;slots.forEach(s=>{if(s.done)return;pr.forEach(x=>{if(used.has(x.id))return;const c=xcost(s.c,x.p);if(c<bc){bc=c;bs=s;bp=x}})});if(!bs)break;bs.done=1;used.add(bp.id);out[bs.ti].it.push([bp.id,bs.l])}
+ /* equipos por número (ejercicios sin roles): primero porteros donde toque */
+ T.forEach((t,ti)=>{if(!t.gk)return;pr.filter(x=>x.p==="P"&&!used.has(x.id)).slice(0,t.n).forEach(x=>{used.add(x.id);out[ti].it.push([x.id,"Portero"])})});
+ const cnt=T.map((t,i)=>({i,t})).filter(o=>o.t.n&&!o.t.gk),by={};GROUPS.forEach(g=>by[g]=[]);
+ pr.filter(x=>!used.has(x.id)&&x.p!=="P").forEach(x=>by[posGroup(x.p)].push(x));
+ let r=0;GROUPS.forEach(g=>by[g].forEach(x=>{for(let k=0;k<cnt.length;k++){const o=cnt[(r+k)%cnt.length];if(out[o.i].it.length<o.t.n){out[o.i].it.push([x.id,""]);used.add(x.id);r=(r+k+1)%cnt.length;return}}}));
+ /* equipos de relleno */
+ const fl=T.map((t,i)=>({i,t})).filter(o=>o.t.fill),rest=pr.filter(x=>!used.has(x.id)&&x.p!=="P");
+ if(fl.length){let k=0;rest.forEach(x=>{for(let j=0;j<fl.length;j++){const o=fl[(k+j)%fl.length];if(out[o.i].it.length<(o.t.max==null?99:o.t.max+(o.t.slots||[]).length)){out[o.i].it.push([x.id,""]);used.add(x.id);k=(k+j+1)%fl.length;return}}})}
+ const rel=pr.filter(x=>!used.has(x.id)&&x.p!=="P"),gks=pr.filter(x=>!used.has(x.id)&&x.p==="P");
+ if(rel.length)out.push({nm:"Relevos",col:4,it:rel.map(x=>[x.id,""])});
+ if(gks.length)out.push({nm:"Porteros aparte",col:3,it:gks.map(x=>[x.id,""])});
+ return{seed:seed||0,teams:out.filter(t=>t.it.length||T.length)}}
+function xdAll(p){(p.bl||[]).forEach(b=>{if(b.dist&&b.snap){try{b.dist=xdBuild(b.snap,p,b.dist.seed||0)}catch(e){b.dist=null}}})}
+function xdHtml(p,bi){const b=p.bl[bi];if(!b.dist)return`<div class="xd-go"><button class="xe-pri" data-t="xdgo" data-i="${bi}">Repartir jugadores</button><small>Por nombre y por posición, con los que vienen hoy.</small></div>`;
+ const sw=XE.sw&&XE.sw.b===bi?XE.sw:null;
+ return `<div class="xd"><div class="xd-h"><b>Reparto</b><span><button class="xe-gh" data-t="xdmix" data-i="${bi}">Mezclar</button><button class="xe-gh" data-t="xdoff" data-i="${bi}">Quitar</button></span></div>
+ <div class="xd-g">${b.dist.teams.map((t,ti)=>`<div class="xd-t" style="--tc:${XCOL[t.col==null?4:t.col]}"><h5>${esc(t.nm)} <small>${t.it.length}</small></h5>${t.it.map((q,ii)=>{const pp=plById(q[0]);if(!pp)return"";const on=sw&&sw.t===ti&&sw.i===ii;return `<button class="xd-p ${on?"on":""}" data-t="xdsw" data-b="${bi}" data-ti="${ti}" data-ii="${ii}"><b>${esc(pp.n)}</b><i>${esc(q[1]||pp.p)}</i></button>`}).join("")}</div>`).join("")}</div>
+ <small class="xe-hint">Toca un nombre y luego otro para intercambiarlos entre equipos.</small></div>`}
+TA.xdgo=b=>{const p=XP||xeCur();if(!p)return;const i=+b.dataset.i,k=p.bl[i];k.dist=xdBuild(xeSnap(k),p,0);XE.sw=null;render()};
+TA.xdmix=b=>{const p=XP;if(!p)return;const i=+b.dataset.i,k=p.bl[i];k.dist=xdBuild(xeSnap(k),p,(k.dist?k.dist.seed:0)+1);XE.sw=null;render()};
+TA.xdoff=b=>{const p=XP;if(!p)return;p.bl[+b.dataset.i].dist=null;XE.sw=null;render()};
+TA.xdsw=b=>{const p=XP;if(!p)return;const bi=+b.dataset.b,ti=+b.dataset.ti,ii=+b.dataset.ii,s=XE.sw;
+ if(!s||s.b!==bi){XE.sw={b:bi,t:ti,i:ii};render();return}
+ const D=p.bl[bi].dist;if(!(s.t===ti&&s.i===ii)){const a=D.teams[s.t].it[s.i],c=D.teams[ti].it[ii],la=a[1],lc=c[1];D.teams[s.t].it[s.i]=[c[0],la];D.teams[ti].it[ii]=[a[0],lc]}
+ XE.sw=null;render()};
+/* versión de solo lectura del reparto (sesión guardada) */
+function xdView(b){if(!b.dist)return"";return `<div class="xd"><div class="xd-g">${b.dist.teams.map(t=>`<div class="xd-t" style="--tc:${XCOL[t.col==null?4:t.col]}"><h5>${esc(t.nm)} <small>${t.it.length}</small></h5>${t.it.map(q=>{const pp=plById(q[0]);return pp?`<div class="xd-p ro"><b>${esc(pp.n)}</b><i>${esc(q[1]||pp.p)}</i></div>`:""}).join("")}</div>`).join("")}</div></div>`}
+
+/* ===== v20c: más ejercicios (formatos clásicos de fútbol base) con reparto ===== */
+const S_CL="Formato clásico de fútbol base, ampliamente usado por canteras y métodos de formación; la organización por número de jugadores es criterio propio.";
+const xgrp=(k,s,pre,cols)=>Array.from({length:Math.max(1,k)},(_,i)=>({nm:`${pre} ${i+1}`,col:(cols||[0,1,2,4])[i%4],n:s}));
+const XGT=(id,c,ph,tags,gk,minN,mk)=>fam(id,c,ph,tags.concat(["mix"]),gk,(Ne,K)=>{if(Ne<minN)return null;const o=mk(Ne,K);return o?Object.assign({int:2,min:15,mat:"Conos, petos y balones",src:S_CL,v:""},o):null});
+const xrlv=(Ne,s)=>Ne-Math.floor(Ne/s)*s;
+XGT("x_tri","Técnica","tec",["tec","pos"],0,6,(N)=>{const k=Math.floor(N/3);return{n:"Pase y desmarque en triángulos",org:`${k} ${k===1?"grupo":"grupos"} de 3 en triángulo; ${xrlv(N,3)?xrlv(N,3)+" de relevo":"sin relevos"}.`,dim:"10×10 m por triángulo",obj:"Pase, apoyo y desmarque de ruptura en espacios cortos",d:"Tres jugadores en triángulo. El que pasa se desmarca a otro vértice mientras el siguiente controla orientado. Al minuto se cambia de dirección y se limita a 2 toques.",cl:"Pasar y moverse. Cuerpo abierto al recibir. Pase tenso y al pie bueno.",v:"A un toque; con una pared en cada pase.",roles:xgrp(k,3,"Trío")}});
+XGT("x_diam","Técnica","tec",["tec","pos"],0,8,(N)=>{const k=Math.floor(N/4);return{n:"Pases en diamante con desmarque",org:`${k} ${k===1?"grupo":"grupos"} de 4 en rombo; ${xrlv(N,4)?xrlv(N,4)+" de relevo":"sin relevos"}.`,dim:"15×15 m por rombo",obj:"Circulación con orientación del cuerpo y pase tras desmarque",d:"Cuatro jugadores en las puntas de un rombo. Pase a una punta y el que pasa ocupa su lugar siguiendo su pase. Se añade un segundo balón cuando el grupo domine el ritmo.",cl:"Ritmo constante, cabeza levantada, control orientado al siguiente pase.",v:"Cambiar la dirección; añadir un segundo balón.",roles:xgrp(k,4,"Grupo")}});
+XGT("x_slal","Técnica","tec",["tec","fis"],0,4,(N)=>({n:"Conducción en slalom con cambio de ritmo",org:`2 filas de ${Math.ceil(N/2)} con un circuito de conos por fila.`,dim:"20×8 m por fila",obj:"Conducir con ambas piernas y cambiar de ritmo",d:"En fila, cada uno conduce en slalom entre los conos y vuelve acelerando en recto. 3 series con pierna derecha, izquierda y alternas.",cl:"Balón cerca del pie, cabeza arriba, aceleración tras el último cono.",v:"Con tiro al final; en competición por relevos.",roles:[{nm:"Fila A",col:0,n:Math.ceil(N/2)},{nm:"Fila B",col:1,n:Math.floor(N/2)}]}));
+XGT("x_ctrl","Técnica","tec",["tec"],0,4,(N)=>{const k=Math.floor(N/2);return{n:"Control orientado y pase en parejas con pared",org:`${k} ${k===1?"pareja":"parejas"} a 10 m con un cono delante.`,dim:"10×6 m por pareja",obj:"Primer control hacia el espacio y pase con ambas piernas",d:"Uno pasa, el otro controla orientado hacia un lado y devuelve de primeras. Se alternan pierna y superficie.",cl:"Controlar hacia donde se quiere ir. Pase firme. Hablar entre ellos.",v:"Controlar y salir hacia un cono; con un defensor pasivo.",roles:xgrp(k,2,"Pareja")}});
+XGT("x_2v2","Finalización","fin",["fin","def"],0,4,(N)=>{const k=Math.floor(N/4);return{n:"2 contra 2 a dos mini-porterías",org:`${k} ${k===1?"campo":"campos"} de 2 contra 2; el resto espera en cola y entra a rotar.`,dim:"20×15 m por campo",obj:"Decisiones rápidas en pequeño espacio",d:"2 contra 2 con 2 mini-porterías. Series de 2-3 minutos y se cambia de rival.",cl:"Defender en pareja con cobertura; atacar con pared o 1 contra 1.",v:"Con comodín externo; gol solo tras pase.",roles:xgrp(k*2,2,"Equipo",[0,1]).map((t,i)=>Object.assign(t,{nm:`Campo ${Math.floor(i/2)+1} · ${i%2?"Azul":"Rojo"}`,col:i%2}))}});
+XGT("x_cx","Finalización","fin",["fin","tec"],0,8,(N)=>({n:"Centros desde banda y remate de cabeza",org:"2 centradores (uno por banda), 3 rematadores y defensores que se oponen; el resto en cola de relevo.",dim:"Zona de ataque 35×35 m con portería",obj:"Atacar el área en el primer y segundo palo y el punto de penalti",d:"Los centradores conducen y centran; los rematadores se cruzan para atacar el balón y los defensores marcan. 5 centros por lado y se rota.",cl:"Timing de la carrera, cabecear por encima del defensor, mirar al portero.",v:"Sin defensores al principio; centro raso.",roles:[{nm:"Centradores",col:2,slots:xpk(L4231,["LD","LI"]).map(x=>[x[0],x[1]])},{nm:"Rematadores",col:0,slots:[["DC","Delantero"],["DC","Delantero"],["MCO","Llegada"]]},{nm:"Defienden",col:1,slots:[["DFCD","Central"],["DFCI","Central"],["MCD","Pivote"]],fill:1,max:3}]}));
+XGT("x_cx32","Táctica","tac",["trf","fin"],0,7,(N)=>({n:"Contraataque 3 contra 2 con reincorporación",org:"3 atacantes, 2 defensores y un portero; al terminar, los defensores pasan a atacar con los siguientes.",dim:"Medio campo 50×40 m",obj:"Ataque rápido en superioridad y defender la vuelta",d:"Tres atacantes salen en superioridad contra dos defensores. Cuando termina la jugada, esos dos defensores pasan a atacar con un tercero desde la cola.",cl:"Atacar a velocidad, abrir al lateral, finalizar pronto. Los defensores: retroceder y no entregarse.",v:"Atacantes con 8 segundos; un defensor menos.",roles:[{nm:"Atacan",col:0,n:3},{nm:"Defienden",col:1,n:2},{nm:"Cola de relevo",col:4,fill:1,max:20}]}));
+XGT("x_cent","Táctica","tac",["def","fin"],1,9,(N)=>({n:"Defender centros: línea de 4 contra delanteros en el área",org:"4 defensores + portero contra 3 delanteros y 2 centradores.",dim:"Medio campo 45×40 m",obj:"Marcaje en el área, anticipación y despeje de balones aéreos",d:"Los centradores lanzan desde las bandas; los delanteros atacan el área y los defensores marcan y despejan. 6 centros y se rota.",cl:"Orientación del cuerpo viendo balón y rival, anticipar, comunicar los marcajes.",v:"Con un delantero más; centro tras combinación.",roles:[{nm:"Defienden (línea de 4)",col:0,slots:GKS.concat(xpk(L4231,["LD","DFCD","DFCI","LI"]))},{nm:"Delanteros",col:1,slots:xpk(L4231,["DC","ED","EI"])},{nm:"Centradores",col:2,fill:1,max:2}]}));
+XGT("x_trap","Táctica","tac",["pre","def"],1,9,(N)=>({n:"Presión en banda: trampa 4 contra 3",org:"El equipo que presiona (4) lleva el balón rival a la banda y lo recupera; los otros 3 + portero intentan salir.",dim:"Medio campo 45×35 m",obj:"Orientar la salida a un lado y recuperar con presión coordinada",d:"Los 3 con portero salen jugando; los 4 presionan induciendo el pase a la banda y cierran allí. Si roban, finalizan.",cl:"Cerrar el pase interior, presionar todos a la vez al pase a banda, cuerpo perfilado.",v:"Un jugador más en la salida; tiempo de 10 segundos.",roles:[{nm:"Presionan",col:0,n:4},{nm:"Sacan el balón",col:1,slots:GKS.concat([["DFCD","Central"],["DFCI","Central"],["LD","Lateral"]]),fill:1,max:1}]}));
+XGT("x_lin","Posesión","pos",["pos","tac","sal"],1,10,(N)=>({n:"Fútbol por líneas: defensas, medios y delanteros",org:"Equipo en tres líneas (4-4-2) contra un rival con otras tres líneas; el pase tiene que pasar por cada línea.",dim:"60×45 m",obj:"Pasar por líneas y mantener las distancias",d:"Cada equipo se organiza por líneas; los jugadores no pueden salir de su zona; el balón avanza línea por línea. Se gana un punto por cada pase que rompe una línea.",cl:"Distancias entre líneas, apoyos en diagonal, pase entre líneas.",v:"Un jugador libre por equipo; sin límite de toques.",roles:[{nm:"Defensas",col:0,slots:xpk(L4231,["LD","DFCD","DFCI","LI"])},{nm:"Medios",col:1,slots:xpk(L4231,["MCD","MC","ED","EI"])},{nm:"Delanteros",col:2,slots:xpk(L4231,["MCO","DC"])}]}));
+XGT("x_bbaj","Táctica","tac",["def","trf"],1,12,(N)=>({n:"Defender el espacio: bloque bajo contra 6 atacantes",org:"4 defensas + 2 pivotes + portero defienden contra 6 atacantes que juegan por dentro y por fuera.",dim:"Medio campo 50×45 m",obj:"Bloque compacto cerca del área y salida rápida al robar",d:"Los atacantes buscan finalizar; la defensa cierra por dentro y obliga a jugar por fuera. Al robar, el pase largo va a un delantero a una portería pequeña.",cl:"Líneas compactas, no saltar de uno en uno, ayudar al compañero, cerrar el pasillo central.",v:"Un atacante más; se prohíbe el disparo desde fuera del área.",roles:[{nm:"Defienden (bloque bajo)",col:0,slots:GKS.concat(xpk(L4231,["LD","DFCD","DFCI","LI","MCD","MC"]))},{nm:"Atacan",col:1,fill:1,max:6}]}));
+XGT("x_3z","Posesión","pos",["pos","pre"],0,12,(N)=>{const k=Math.floor(N/4);return{n:"Posesión con tres zonas y superioridad por zonas",org:`${Math.min(3,k)} equipos de 4; en cada zona se juega 4 contra 2 y se pasa a la siguiente.`,dim:"30×30 m en 3 zonas",obj:"Mantener y progresar con superioridad numérica",d:"El balón pasa de zona en zona; cuando llegan a la última se cambia de papeles.",cl:"Apoyo constante al compañero, pase al hombre libre.",v:"Con comodines; con 2 toques.",roles:xgrp(Math.min(3,k),4,"Equipo")}});
+XGT("x_ban32","Finalización","fin",["fin","pos"],1,8,(N)=>({n:"Combinación por banda 3 contra 2 + centro",org:"Por banda: 3 atacantes contra 2 defensores y centro al área con portero.",dim:"Banda y área: 40×30 m",obj:"Superioridad en la banda y centro al área",d:"Tres atacantes combinan en banda contra dos defensores, llegan a línea de fondo y centran; dos delanteros atacan el área.",cl:"Pared y tercer hombre, centro con intención, delanteros en el primer y segundo palo.",v:"Centro raso; tiempo de 8 segundos.",roles:[{nm:"Atacan por banda",col:0,n:3},{nm:"Defienden",col:1,n:2},{nm:"Rematadores",col:2,fill:1,max:6}]}));
+XGT("x_5s","Presión y recuperación","pre",["pre","pos"],0,8,(N)=>{const k=Math.floor(N/8);return{n:"Rondo con regla de los 5 segundos tras pérdida",org:`${Math.max(1,k)} ${k<2?"grupo":"grupos"}: 5 jugadores con balón y 3 que presionan.`,dim:"15×15 m",obj:"Presionar de inmediato tras perder",d:"El equipo que pierde el balón tiene 5 segundos para recuperarlo antes de reorganizarse.",cl:"Todos reaccionan al perder; cerrar al más cercano; protegerse de la espalda.",v:"Cambiar de 5 a 3 segundos.",roles:xgrp(Math.max(1,k),8,"Grupo")}});
+
+/* ===== v20b: pantalla Entrenos — tú eliges, la app reparte ===== */
+XE.bt="";XE.lo="";XE.lq="";XE.lobj="todos";XE.bo="";XE.sw=null;
+const xeIntTxt=s=>s.int?" · intensidad "+K_INT[s.int]:"";
+function xlList(N,K,obj,q){const n=xeNz(q),L=[];FAM.forEach(f=>{if(f.hid)return;const i=famInst(f,N,K);if(!i)return;i.ob=xobj(f);if(obj&&obj!=="todos"&&i.ob.indexOf(obj)<0)return;
+ if(n&&!xeNz(i.n+" "+(i.obj||"")+" "+i.ob.map(k=>OBJN[k]).join(" ")).includes(n))return;L.push(i)});return L}
+function xlCounts(N,K){const c={todos:0};OBJS.forEach(o=>c[o[0]]=0);FAM.forEach(f=>{if(f.hid)return;if(!famInst(f,N,K))return;c.todos++;xobj(f).forEach(k=>c[k]++)});return c}
+function xeDet(s,full){const row=(k,v)=>v?`<div class="xe-r"><b>${k}</b><span>${esc(v)}</span></div>`:"";
+ return row("Organización",s.org)+row("Espacio",s.dim)+row("Material",s.mat)+row("Objetivo",s.obj)
+ +(full?(s.d?`<p class="xe-p"><b>Cómo se juega</b>${esc(s.d)}</p>`:"")+(s.cl?`<p class="xe-p"><b>Qué corregir</b>${esc(s.cl)}</p>`:"")+(s.v?`<p class="xe-p"><b>Variantes</b>${esc(s.v)}</p>`:"")+(s.src?`<small class="xe-src">Fuente: ${esc(s.src)}</small>`:""):"")}
+function xeObjChips(s){const f=famById(s.fid),o=f?xobj(f):(s.ob||[]);return o.length?`<div class="xl-ob">${o.map(k=>`<span>${esc(OBJN[k]||k)}</span>`).join("")}</div>`:""}
+
+/* ---------- Lista ---------- */
+xeList=function(){const P=S.team.plan.slice().sort((a,b)=>b.d.localeCompare(a.d)),T=today(),up=P.filter(p=>p.d>=T).reverse(),pa=P.filter(p=>p.d<T);
+ const card=p=>{const past=p.d<T,q=new Date(p.d+"T12:00:00"),n=(p.bl||[]).length;
+  return `<button class="xe-sc ${past?"past":""}" data-t="xeopen" data-id="${p.id}"><span class="xe-sd"><b>${q.getDate()}</b><small>${esc(q.toLocaleDateString("es-ES",{month:"short"}).replace(".",""))}</small></span><span class="xe-sb"><b>${esc(p.tp||"Sesión")}</b><small>${esc(cap(fmtD(p.d,{weekday:"long"})))}${p.h?" · "+p.h:""} · ${n} ${n===1?"ejercicio":"ejercicios"} · ${planMin(p)} min</small></span><span class="xe-go">›</span></button>`};
+ return `<div class="xe-card"><div class="xe-row"><h2>Entrenos</h2><button class="xe-pri" data-t="xenew">+ Nuevo entreno</button></div>
+  <div class="xe-hint" style="margin:8px 0 0">Tú eliges los ejercicios. Tienes una biblioteca por objetivos y, al elegir uno, la app reparte a los jugadores que vienen por nombre y posición.</div></div>
+ ${up.length?`<div class="xe-card"><h3>Próximos</h3><div class="xe-list">${up.map(card).join("")}</div></div>`:""}
+ ${pa.length?`<div class="xe-card"><h3>Guardados</h3><div class="xe-list">${pa.slice(0,20).map(card).join("")}</div></div>`:""}
+ ${!P.length?`<div class="xe-card"><div class="xe-hint" style="text-align:center;margin:0">Aún no has guardado ningún entreno.</div></div>`:""}`};
+
+/* ---------- Preparar (3 pasos: jugadores · ejercicios · mi sesión) ---------- */
+function xeJug(p,c){const pl=plSorted(),bj=new Set(p.bj||[]),dur=p.dur||90;
+ const grp=GROUPS.map(g=>{const L=pl.filter(x=>posGroup(x.p)===g);return L.length?`<div class="xe-pg"><small>${g}</small><div class="xe-chips">${L.map(x=>`<button class="xe-pc ${bj.has(x.id)?"":"on"} ${x.inj?"inj":""}" data-t="xepl" data-id="${x.id}" aria-pressed="${!bj.has(x.id)}">${esc(x.n)}<i>${x.p}</i></button>`).join("")}</div></div>`:""}).join("");
+ return `<div class="xe-card"><div class="xe-g2"><div><label>Fecha</label><input type="date" data-c="xed" data-k="d" value="${esc(p.d)}"></div><div><label>Hora</label><input type="time" data-c="xed" data-k="h" value="${esc(p.h||"")}"></div></div>
+ <label>Duración</label><div class="xe-chips">${[60,75,90,105,120].concat([60,75,90,105,120].includes(dur)?[]:[dur]).sort((a,b)=>a-b).map(m=>`<button class="xe-ch ${dur===m?"on":""}" data-t="xedur" data-v="${m}">${m} min</button>`).join("")}</div></div>
+ <div class="xe-card"><div class="xe-row"><h3 style="margin:0">¿Quién viene?</h3><span class="xe-big"><b>${c.T}</b> jugadores</span></div>
+ <div class="xe-hint" style="margin:6px 0 8px"><b>${c.N}</b> de campo y <b>${c.K}</b> ${c.K===1?"portero":"porteros"}. Toca para marcar quién falta; la biblioteca y los repartos se ajustan.</div>${grp}
+ <div class="xe-row" style="margin-top:8px"><button class="xe-gh" data-t="xeall">Vienen todos</button><button class="xe-gh" data-t="xeinj">Quitar lesionados</button></div>
+ <button class="xe-pri xe-wide" data-t="xebt" data-v="ej">Elegir ejercicios →</button></div>`}
+function xeEj(p,c){const L=xlList(c.N,c.K,XE.lobj,XE.lq),C=xlCounts(c.N,c.K),have={};(p.bl||[]).forEach(b=>have[b.ex]=(have[b.ex]||0)+1);
+ const chip=(k,n,t)=>`<button class="xe-ch ${XE.lobj===k?"on":""}" data-t="xeobj" data-v="${k}">${esc(n)} <i>${t}</i></button>`;
+ const cur=OBJS.find(o=>o[0]===XE.lobj);
+ return `<div class="xe-card"><input type="search" data-c="xelq" value="${esc(XE.lq)}" placeholder="Buscar ejercicio…">
+ <div class="xe-chips">${chip("todos","Todos",C.todos)}${OBJS.map(o=>chip(o[0],o[1],C[o[0]])).join("")}</div>
+ <div class="xe-hint">${cur?`<b>${esc(cur[1])}</b>: ${esc(cur[2])}. `:""}${L.length} ejercicios que encajan con ${c.N} jugadores de campo y ${c.K} ${c.K===1?"portero":"porteros"}.</div></div>
+ ${L.map(x=>{const open=XE.lo===x.fid;return `<div class="xl-it ${open?"open":""}"><button class="xl-h" data-t="xelo" data-f="${esc(x.fid)}"><span class="xl-t"><b>${esc(x.n)}</b><small>${x.min}′${xeIntTxt(x)} · ${esc(x.org)}</small></span>${have[x.fid]?`<span class="xl-n">${have[x.fid]}</span>`:""}<span class="xl-c">${open?"⌃":"⌄"}</span></button>
+  ${open?`<div class="xl-b">${xeObjChips(x)}${xeDet(x,true)}<div class="xe-row" style="margin-top:10px"><button class="xe-pri" data-t="xepick" data-f="${esc(x.fid)}">Añadir a mi sesión</button></div></div>`:""}</div>`}).join("")||`<div class="xe-card"><div class="xe-hint" style="margin:0">No hay ejercicios con ese filtro.</div></div>`}`}
+function xeBlkEd(p,i,t0,t1){const b=p.bl[i],s=xeSnap(b),col=xeCol(s.c),open=XE.bo===b.id;
+ return `<article class="xe-b ${b.bad?"bad":""}" style="--c:${col}"><header class="xe-bh"><span class="xe-n">${i+1}</span><div class="xe-bt"><b>${esc(b.n||s.n)}</b><small>${t0}–${t1}${xeIntTxt(s)}</small></div>
+ <div class="xe-mn"><button data-t="xemin" data-i="${i}" data-v="-5" aria-label="5 minutos menos">−</button><b>${b.min}′</b><button data-t="xemin" data-i="${i}" data-v="5" aria-label="5 minutos más">+</button></div></header>
+ ${b.bad?`<div class="xe-warn">Con los jugadores que vienen este ejercicio ya no encaja. Quítalo o elige otro.</div>`:""}
+ ${xeObjChips(s)}<div class="xe-r"><b>Organización</b><span>${esc(s.org||"")}</span></div><div class="xe-r"><b>Objetivo</b><span>${esc(s.obj||"")}</span></div>
+ ${open?xeDet({d:s.d,cl:s.cl,v:s.v,src:s.src,dim:s.dim,mat:s.mat},true):""}
+ ${xdHtml(p,i)}
+ <input type="text" class="xe-bn" data-c="xebn" data-i="${i}" value="${esc(b.nt||"")}" placeholder="Nota para este ejercicio">
+ <div class="xe-tb"><button data-t="xebo" data-i="${i}">${open?"Ocultar detalle":"Ver detalle"}</button><button data-t="xemv" data-i="${i}" data-v="-1" ${i?"":"disabled"} aria-label="Subir">↑</button><button data-t="xemv" data-i="${i}" data-v="1" ${i<p.bl.length-1?"":"disabled"} aria-label="Bajar">↓</button><button class="xe-del" data-t="xedelb" data-i="${i}">Quitar</button></div></article>`}
+function xeSes(p,c){const tot=planMin(p),dur=p.dur||90,times=xeTimes(p),bad=(p.bl||[]).filter(b=>b.bad).length;
+ if(!(p.bl||[]).length)return `<div class="xe-card"><div class="xe-hint" style="text-align:center;margin:0 0 10px">Aún no has elegido ningún ejercicio.</div><button class="xe-pri xe-wide" data-t="xebt" data-v="ej" style="margin:0">Elegir ejercicios</button></div>`;
+ return `<div class="xe-card"><div class="xe-row"><h3 style="margin:0">Mi sesión</h3><span class="xe-big ${tot!==dur?"off":""}"><b>${tot}</b> / ${dur} min</span></div>${xeBar(p)}
+  <label>Título</label><input type="text" data-c="xed" data-k="tp" value="${esc(p.tp||"")}" placeholder="Ej.: Salida de balón y presión">
+  <label>Objetivo del día</label><input type="text" data-c="xed" data-k="obj" value="${esc(p.obj||"")}" placeholder="Lo que quieres que mejoren hoy">
+  ${bad?`<div class="xe-warn">${bad} ${bad===1?"ejercicio ya no encaja":"ejercicios ya no encajan"} con los jugadores que vienen.</div>`:""}</div>`
+ +p.bl.map((b,i)=>xeBlkEd(p,i,times[i][0],times[i][1])).join("")
+ +`<div class="xe-card"><button class="xe-gh xe-wide" style="margin:0" data-t="xebt" data-v="ej">+ Añadir otro ejercicio</button>
+  <label>Notas de la sesión</label><textarea rows="2" data-c="xed" data-k="nt" placeholder="Material a preparar, mensajes al grupo…">${esc(p.nt||"")}</textarea>
+  <div class="xe-row" style="margin-top:12px"><button class="xe-gh" data-t="xeback">Cancelar</button><button class="xe-pri" data-t="xesave">Guardar entreno</button></div></div>`}
+xeForm=function(){const p=XP,c=xCounts(p);let bt=XE.bt;if(!bt)bt=XE.bt=(p.bl||[]).length?"se":"pl";const n=(p.bl||[]).length;
+ const seg=(k,t)=>`<button class="${bt===k?"on":""}" data-t="xebt" data-v="${k}">${t}</button>`;
+ return `<div class="xe-card xe-top"><div class="xe-row"><button class="xe-gh" data-t="xeback">← Entrenos</button><span class="xe-tag">${p._new?"Nuevo entreno":"Editando"}</span></div>
+ <div class="xe-seg3">${seg("pl",`1 · Jugadores <i>${c.T}</i>`)}${seg("ej","2 · Ejercicios")}${seg("se",`3 · Mi sesión <i>${n}</i>`)}</div></div>`
+ +(bt==="pl"?xeJug(p,c):bt==="ej"?xeEj(p,c):xeSes(p,c))};
+
+/* ---------- Ver ---------- */
+xeView=function(p){const T=today(),times=xeTimes(p),c=xCounts(p),N=p.N||c.N,K=p.K!=null?p.K:c.K;
+ const blk=(b,i)=>{const s=xeSnap(b),col=xeCol(s.c);return `<article class="xe-b" style="--c:${col}"><header class="xe-bh"><span class="xe-n">${i+1}</span><div class="xe-bt"><b>${esc(b.n||s.n)}</b><small>${times[i][0]}–${times[i][1]} · ${b.min}′${xeIntTxt(s)}</small></div></header>
+  ${xeObjChips(s)}${xeDet(s,true)}${b.nt?`<p class="xe-p"><b>Nota</b>${esc(b.nt)}</p>`:""}${xdView(b)}</article>`};
+ return `<div class="xe-card xe-hd"><div class="xe-row"><button class="xe-gh" data-t="xeback">← Entrenos</button><span class="xe-tag">${p.d<T?"Guardado":p.d===T?"Hoy":"Próximo"}</span></div>
+ <h2 style="margin:10px 0 2px;font-size:1.35rem">${esc(p.tp||"Sesión")}</h2><div class="xe-hint" style="margin:0">${esc(cap(fmtD(p.d,{weekday:"long",day:"numeric",month:"long"})))}${p.h?" · "+p.h:""}</div>
+ <div class="xe-st"><div><b>${planMin(p)}</b><small>minutos</small></div><div><b>${(p.bl||[]).length}</b><small>ejercicios</small></div><div><b>${N+K}</b><small>jugadores</small></div></div>
+ ${p.obj?`<div class="xe-obj"><small>Objetivo</small>${esc(p.obj)}</div>`:""}${xeBar(p)}</div>`
+ +(p.bl||[]).map(blk).join("")
+ +(p.nt?`<div class="xe-card"><h3>Notas</h3><p style="margin:0;white-space:pre-wrap">${esc(p.nt)}</p></div>`:"")
+ +`<div class="xe-card"><div class="xe-acts"><button class="xe-pri" data-t="xeimg">Descargar como foto</button><button class="xe-gh" data-t="xeshare">Compartir foto</button><button class="xe-gh" data-t="xetxt">Copiar texto</button><button class="xe-gh" data-t="xeedit">Editar</button><button class="xe-gh ${XE.arm===p.id?"arm":""}" data-t="xedel" data-id="${p.id}">${XE.arm===p.id?"Toca otra vez para borrar":"Borrar"}</button></div><div id="xemsg" class="xe-hint"></div></div>`};
+
+/* ---------- Vista principal ---------- */
+tvEnt=function(){if(XE.v==="form"&&XP)return xeForm();if(XE.v==="view"){const p=xeCur();if(p)return xeView(p);XE.v="list"}XE.v="list";return xeList()};
+
+/* ---------- Acciones ---------- */
+const xeGo20=xeGo;xeGo=(v,id)=>{XE.bt="";XE.lo="";XE.bo="";XE.sw=null;xeGo20(v,id)};
+TA.xenew=()=>{XP=xNewPlan(nextTrainDay(today()),"auto");XP.d=nextTrainDay(today());XP.dur=tdur(XP.d);XP.v=20;XP.tp="";xeGo("form")};
+TA.xebt=b=>{XE.bt=b.dataset.v;XE.sw=null;window.scrollTo(0,0);render()};
+TA.xeobj=b=>{XE.lobj=b.dataset.v;XE.lo="";render()};
+TC.xelq=t=>{XE.lq=t.value;XE.lo="";render();const e=document.querySelector('[data-c="xelq"]');if(e){e.focus();try{e.setSelectionRange(e.value.length,e.value.length)}catch(_){}}};
+TA.xelo=b=>{XE.lo=XE.lo===b.dataset.f?"":b.dataset.f;render()};
+TA.xebo=b=>{const k=XP&&XP.bl[+b.dataset.i];if(!k)return;XE.bo=XE.bo===k.id?"":k.id;render()};
+TC.xebn=t=>{const k=XP&&XP.bl[+t.dataset.i];if(k)k.nt=t.value};
+TA.xepick=b=>{const p=XP;if(!p)return;const f=famById(b.dataset.f),c=xCounts(p),inst=f&&famInst(f,c.N,c.K);if(!inst)return;const id=uid();
+ p.bl.push({id,ex:inst.fid,n:inst.n,min:inst.min,nt:"",snap:inst,dist:null});XE.bo="";toast("Añadido: "+inst.n);XE.bt="se";window.scrollTo(0,0);render()};
+const _xepl20=TA.xepl,_xeall20=TA.xeall,_xeinj20=TA.xeinj;
+TA.xepl=b=>{_xepl20(b);xdAll(XP);render()};TA.xeall=()=>{_xeall20();xdAll(XP);render()};TA.xeinj=()=>{_xeinj20();xdAll(XP);render()};
+TA.xesave=()=>{const p=XP;if(!p)return;if(!p.d){toast("Pon la fecha");return}if(!(p.bl||[]).length){toast("Elige al menos un ejercicio");return}
+ if(p.bl.some(b=>b.bad)){toast("Hay ejercicios que no encajan: quítalos");return}
+ const o=JSON.parse(JSON.stringify(p));delete o._new;if(!o.tp)o.tp="Sesión";o.v=20;
+ const i=S.team.plan.findIndex(x=>x.id===o.id);if(i>=0)S.team.plan[i]=o;else S.team.plan.push(o);XP=null;XE.id=o.id;toast("Entreno guardado ✓");save();xeGo("view",o.id)};
+TA.xemv=b=>{const p=XP;if(!p)return;const i=+b.dataset.i,j=i+(+b.dataset.v);if(j<0||j>=p.bl.length)return;const t=p.bl[i];p.bl[i]=p.bl[j];p.bl[j]=t;XE.sw=null;render()};
+TA.xedelb=b=>{const p=XP;if(!p)return;p.bl.splice(+b.dataset.i,1);XE.sw=null;render()};
+
+/* ---------- texto (WhatsApp) con repartos ---------- */
+xeText=function(p){const ti=xeTimes(p);return `ENTRENO ${cap(fmtD(p.d,{weekday:"long",day:"numeric",month:"long"}))}${p.h?" · "+p.h:""}\n${p.tp?p.tp+"\n":""}${p.obj?"Objetivo: "+p.obj+"\n":""}${planMin(p)} min\n\n`
+ +(p.bl||[]).map((b,i)=>{const s=xeSnap(b);let t=`${i+1}. ${b.n||s.n} (${b.min}′, ${ti[i][0]})\n   ${s.org||""}\n   Objetivo: ${s.obj||""}`;
+  if(b.dist)t+="\n"+b.dist.teams.map(q=>`   ${q.nm}: `+q.it.map(x=>{const pp=plById(x[0]);return pp?pp.n+(x[1]?" ("+x[1]+")":""):""}).filter(Boolean).join(", ")).join("\n");
+  if(b.nt)t+="\n   Nota: "+b.nt;return t}).join("\n\n")+(p.nt?"\n\nNotas: "+p.nt:"")};
+planText=xeText;
+
+/* ---------- foto de la sesión: texto y nombres, sin dibujos ---------- */
+xeCanvas=async function(p){
+ const W=1080,PAD=40,CW=W-2*PAD,F=(z,w)=>`${w||400} ${z}px -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif`,bl=p.bl||[],times=xeTimes(p),cv=document.createElement("canvas"),ctx=cv.getContext("2d");
+ const BL="#1F4E8C",GO="#C9962B",INK="#14202E",MU="#5B6776";
+ const lay=(draw)=>{let y=0;
+  const txt=(t,x,w,z,wt,col,lh)=>{ctx.font=F(z,wt);ctx.fillStyle=col;const L=xeWrap(ctx,t,w);L.forEach((l,k)=>{if(draw)ctx.fillText(l,x,y+(k+1)*lh-(lh-z)/2-2)});y+=L.length*lh};
+  if(draw){ctx.fillStyle=BL;ctx.fillRect(0,0,W,210);ctx.fillStyle=GO;ctx.fillRect(0,210,W,8)}
+  ctx.textBaseline="alphabetic";y=34;txt(cap(fmtD(p.d,{weekday:"long",day:"numeric",month:"long"}))+(p.h?" · "+p.h:""),PAD,CW,30,500,"#DCE7F5",38);
+  txt(p.tp||"Entreno",PAD,CW,56,800,"#fff",64);txt(`${planMin(p)} min · ${bl.length} ${bl.length===1?"ejercicio":"ejercicios"}${p.obj?" · "+p.obj:""}`,PAD,CW,26,500,"#DCE7F5",34);y=Math.max(y,230)+18;
+  bl.forEach((b,i)=>{const s=xeSnap(b),y0=y,col=xeCol(s.c);
+   const hdr=y;y+=14;
+   txt(`${i+1}. ${b.n||s.n}`,PAD+24,CW-190,34,800,INK,42);txt(`${times[i][0]}–${times[i][1]} · ${b.min} min${s.int?" · intensidad "+K_INT[s.int]:""}`,PAD+24,CW-48,24,500,MU,32);y+=6;
+   if(s.org)txt(s.org,PAD+24,CW-48,26,400,INK,34);if(s.obj)txt("Objetivo: "+s.obj,PAD+24,CW-48,26,600,BL,34);if(b.nt)txt("Nota: "+b.nt,PAD+24,CW-48,24,400,MU,32);
+   if(b.dist){y+=10;const T=b.dist.teams,cols=Math.min(T.length,3),cw=(CW-48-(cols-1)*14)/cols;
+    for(let r0=0;r0<T.length;r0+=cols){const row=T.slice(r0,r0+cols),hh=Math.max(...row.map(t=>46+t.it.length*34))+10;
+     if(draw)row.forEach((t,k)=>{const x=PAD+24+k*(cw+14);ctx.fillStyle="#F3F5F8";ctx.fillRect(x,y,cw,hh-10);ctx.fillStyle=XCOL[t.col==null?4:t.col];ctx.fillRect(x,y,6,hh-10);ctx.font=F(24,800);ctx.fillStyle=INK;ctx.fillText(`${t.nm} (${t.it.length})`.slice(0,28),x+16,y+32);
+      t.it.forEach((q,j)=>{const pp=plById(q[0]);if(!pp)return;ctx.font=F(25,600);ctx.fillStyle=INK;ctx.fillText(pp.n,x+16,y+64+j*34);const lab=q[1]||pp.p;ctx.font=F(20,500);ctx.fillStyle=MU;ctx.textAlign="right";ctx.fillText(lab,x+cw-12,y+64+j*34);ctx.textAlign="left"})});
+     y+=hh}}
+   y+=14;if(draw){ctx.fillStyle=col;ctx.fillRect(PAD,y0,8,y-y0-6);ctx.strokeStyle="#D9DEE6";ctx.lineWidth=2;ctx.strokeRect(PAD,y0,CW,y-y0-6)}y+=14});
+  if(p.nt)txt("Notas: "+p.nt,PAD,CW,26,400,INK,34);y+=10;txt("Aitxorapp",PAD,CW,22,600,MU,30);return y+PAD};
+ cv.width=W;cv.height=800;const H=lay(false);cv.width=W;cv.height=Math.ceil(H);ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);lay(true);return cv};
+/* los repartos se recalculan si se edita un entreno guardado */
+const _xeedit20=TA.xeedit;TA.xeedit=()=>{_xeedit20();if(XP){xdAll(XP);XE.bt="se"}render()};
+
+/* ===== v20 fin ===== */
+
 /* ---------- Arranque ---------- */
-const VER="19.0 (8 dic 2026)";
+const VER="20.0 (8 dic 2026)";
 (function init(){const T=today();["sd","md","id0","pvd","kd"].forEach(i=>$(i).value=T);
  $("st").value="";
  $("mz").innerHTML=$("iz").innerHTML=ZONAS.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join("");
