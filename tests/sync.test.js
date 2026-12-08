@@ -103,5 +103,11 @@ async function login(D,mail,pw,kind){const {w,d}=D;d.getElementById("sye").value
   t("y el cambio propio del móvil no se pierde",PH.w.eval('!!S.well["2026-12-08"]')&&!!srv.rows["u-ent@x.com"].data.well["2026-12-08"]);
   PH.w.eval('S.team.plan[0].tp="DESDE MOVIL";save()');await sleep(2800);await PC.w.eval("sync(true)");await sleep(100);
   t("y al revés: lo último editado en el móvil llega al PC",PC.w.eval("S.team.plan[0].tp")==="DESDE MOVIL",PC.w.eval("S.team.plan[0].tp"))}
+ {const PC=device(),PH=device();await login(PC,"pl@x.com","secreto1","signup");
+  PC.w.eval('S.team.plan.push({id:"p9",d:"2026-12-08",h:"18:45",tp:"NUBE",bl:[]});save()');await sleep(2800);
+  await login(PH,"pl@x.com","secreto1","login");await sleep(100);
+  PH.w.confirm=()=>true;PH.w.eval('S.team.plan=[Object.assign({},S.team.plan[0],{tp:"MOVIL"})]');PH.w.eval('syAction("pull")');await sleep(150);
+  t("«Traer lo de la nube» sustituye lo del móvil",PH.w.eval("S.team.plan[0].tp")==="NUBE"&&PH.w.eval("SY.dirty")===false,PH.w.eval("S.team.plan[0].tp+\" | \"+syMsg"));
+  t("Ajustes muestra cuántos entrenos hay",/1 entrenos guardados/.test(PH.d.getElementById("syn").textContent))}
  t("sin errores de JS",errs.length===0,errs.join("\n"));
  console.log("\nRESULTADO:",ok,"correctas,",bad,"fallos");process.exit(0)})();

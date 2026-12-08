@@ -1830,8 +1830,8 @@ function syUi(){const el=$("syn");if(!el)return;
  const ago=SY.last?"Última vez: "+new Date(SY.last).toLocaleString("es-ES",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"";
  let h;
  if(SY.ses){h=`<div class="row2" style="margin:0"><span><b>${esc(SY.ses.email||"")}</b></span><small class="hint" style="margin:0">${SY.dirty?"cambios por enviar":"al día"}</small></div>
-  <div class="hint">${esc(syMsg||ago)}</div>
-  <div class="foot" style="margin-top:8px"><button class="ghost" data-s="now"${syBusy?" disabled":""}>Sincronizar ahora</button><button class="ghost" data-s="out">Cerrar sesión</button></div>`}
+  <div class="hint">${esc(syMsg||ago)}</div><div class="hint">En este dispositivo: ${(S.team.plan||[]).length} entrenos guardados${(()=>{const n=(S.team.plan||[]).filter(x=>x.d===today()).length;return n?" ("+n+" de hoy)":""})()}</div>
+  <div class="foot" style="margin-top:8px"><button class="ghost" data-s="now"${syBusy?" disabled":""}>Sincronizar ahora</button><button class="ghost" data-s="pull"${syBusy?" disabled":""}>Traer lo de la nube</button><button class="ghost" data-s="out">Cerrar sesión</button></div>`}
  else{h=`<label for="sye">Email</label><input type="email" id="sye" autocomplete="email" inputmode="email" placeholder="tu@email.com" value="${esc(syMail)}">
   <label for="syp" style="margin-top:8px">Contraseña (mínimo 6 caracteres)</label><input type="password" id="syp" autocomplete="current-password" placeholder="••••••••">
   <div class="hint">${esc(syMsg)||"Con la misma cuenta, tus datos se sincronizan en todos tus dispositivos. Primera vez: pulsa «Crear cuenta»."}</div>
@@ -1851,6 +1851,13 @@ async function syAuth(kind){const m=($("sye").value||"").trim().toLowerCase(),pw
 async function syAction(a){
  if(a==="login"||a==="signup")return syAuth(a);
  if(a==="now"){sync(true)}
+ else if(a==="pull"){if(syBusy||!SY.ses)return;if(!confirm("Se sustituirá lo de este móvil por lo que hay en la nube. ¿Seguir?"))return;
+  syBusy=true;syMsg="Descargando…";syUi();
+  try{if(!await syTok())throw new Error("auth");const g=await syApi(`/rest/v1/app_state?select=data,rev&user_id=eq.${SY.ses.uid}`);
+   if(!g.ok)throw new Error(syMsgOf(g));const row=g.j&&g.j[0];if(!row)throw new Error("No hay nada en la nube todavía");
+   syTake(row.data);SY.base=row.rev;SY.dirty=false;SY.last=Date.now();syMsg="Listo: descargado de la nube";sySave();try{tStamp(false)}catch(e){}syBusy=false;syUi();render();toast("Descargado de la nube ✓");return}
+  catch(e){syMsg="No se pudo: "+String(e&&e.message||e)}
+  syBusy=false;syUi()}
  else if(a==="out"){try{syApi("/auth/v1/logout",{method:"POST"}).catch(()=>{})}catch(e){}
   SY.ses=null;SY.base=null;SY.dirty=false;SY.last=0;sySave();syMsg="";syUi()}}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-s]");if(b)syAction(b.dataset.s)});
@@ -6395,7 +6402,7 @@ const _xeSes20g=xeSes;xeSes=function(p,c){let h=_xeSes20g(p,c);if(!(p.bl||[]).le
 /* ===== v20 fin ===== */
 
 /* ---------- Arranque ---------- */
-const VER="20.4 (8 dic 2026)";
+const VER="20.5 (8 dic 2026)";
 (function init(){const T=today();["sd","md","id0","pvd","kd"].forEach(i=>$(i).value=T);
  $("st").value="";
  $("mz").innerHTML=$("iz").innerHTML=ZONAS.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join("");
