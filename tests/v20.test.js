@@ -49,7 +49,7 @@ setTimeout(()=>{try{
  t("esquema con nombres y tarea por jugador (presión con un delantero)",vsq.indexOf("false")<0,vsq);
  t("ni córners en activación ni al revés",ev(`xlList(21,3,"act","").every(x=>x.c==="Calentamiento")&&xlList(21,3,"abp","").every(x=>x.c==="ABP")&&xlList(21,3,"vue","").every(x=>x.c==="Vuelta a la calma")`));
  t("enlace de vídeo por ejercicio",/youtube\.com\/results/.test(ev(`xVid(famInst(famById("m_mb352"),21,3))`)));
- t("pizarra solo con 3-5-2 y 4-2-3-1",ev(`BSYSK().join()`)==="3-5-2,4-2-3-1"&&ev(`(function(){const b=pzBoard("pa1");return b.pts.filter(x=>x.k==="h").length===11&&b.pts.filter(x=>x.k==="r").length>=6&&b.ar.length===4})()`));
+ t("pizarra con 3-5-2, 4-2-3-1, 3-4-3 y 4-3-3",ev(`BSYSK().join()`)==="3-5-2,4-2-3-1,3-4-3,4-3-3"&&ev(`["3-4-3","4-3-3"].every(k=>BSYS[k].length===11&&BSYS[k].filter(p=>/^MCD$/.test(p[0])).length<=1)`)&&ev(`(function(){const b=pzBoard("pa1");return b.pts.filter(x=>x.k==="h").length===11&&b.pts.filter(x=>x.k==="r").length>=6&&b.ar.length===4})()`));
  t("mezclar mantiene los tamaños",ev("JSON.stringify(XP.bl[0].dist.teams.map(t=>t.it.length))")===a);
  ev(`TA.xdsw({dataset:{b:"0",ti:"0",ii:"0"}})`);ev(`TA.xdsw({dataset:{b:"0",ti:"1",ii:"0"}})`);t("intercambiar dos jugadores",ev("XP.bl[0].dist.teams[0].it.length")>0&&ev("XE.sw")===null);
  const gid=ev("XP.bl[0].dist.teams[0].it[0][0]");
@@ -71,6 +71,10 @@ setTimeout(()=>{try{
  const pn=ev(`pnBuild(Date.now()).every(r=>/^[qg]:/.test(r.key))`);t("solo avisos de entrenos y partidos",pn);
 
  t("resultados de la liga cargados (J1–J10)",ev("Object.keys(TFRES).length")>=8);
+ t("dos salidas de balón nuevas con esquema, nombres y tareas",(()=>{const r=ev(`(function(){const out=[];["m_sal352b","m_sal352c"].forEach(id=>{const f=famById(id);const o=f&&famInst(f,14,2);if(!o){out.push(0);return}const p={id:"t"+id,bl:[]};const b={id:"b"+id,ex:id,min:15,snap:o,v:20};b.dist=xdBuild(o,{id:"x"},1);out.push(!!(b.dist&&b.dist.teams&&b.dist.teams[0]))});return out})()`);return r&&r.length===2&&r.every(Boolean)})());
+ t("la biblioteca enseña esquema y animación sin YouTube en los del modelo",(()=>{const h=ev(`(function(){const o=famInst(famById("m_sal352b"),14,2);return xdFicha(o)})()`);return /xa-c/.test(h)&&/data-t="xdplay"/.test(h)&&!/youtube/.test(h)})());
+ t("los que no tienen animación mantienen el enlace de búsqueda",ev(`xdFicha(famInst(famById("p_rondo"),12,2)).indexOf("youtube")>=0`));
+ t("la animación se pone en marcha y se para",(()=>{try{return ev(`(function(){document.body.insertAdjacentHTML("beforeend",xdFicha(famInst(famById("m_sal352c"),14,2)));const bt=[...document.querySelectorAll('[data-t="xdplay"]')].pop();TA.xdplay(bt);const el=bt.closest(".xv"),on=!!el._xa;TA.xdplay(bt);return on&&!el._xa})()`)}catch(e){return false}})());
  t("sin errores de JS",errs.length===0,errs[0]);
 }catch(e){ko++;console.log("  ✗ excepción",e.message,e.stack.split("\n")[1])}
 console.log(`RESULTADO: ${ok} correctas, ${ko} fallos`);process.exit(0)},900);
