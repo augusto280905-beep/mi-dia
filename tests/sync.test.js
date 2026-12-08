@@ -93,5 +93,15 @@ async function login(D,mail,pw,kind){const {w,d}=D;d.getElementById("sye").value
  const sync0=B.store["aitx:sync"];const B2=(()=>{const st=Object.assign({},B.store);const dom=new JSDOM(html,{runScripts:"dangerously",url:"https://x.github.io/mi-dia/",virtualConsole:vc,beforeParse(w){Object.defineProperty(w,"localStorage",{value:{getItem:k=>k in st?st[k]:null,setItem:(k,v)=>{st[k]=String(v)},removeItem:k=>{delete st[k]}}});w.scrollTo=()=>{};w.fetch=mockFetch}});return dom.window})();
  await sleep(60);
  t("al recargar mantiene la sesión y sincroniza",!!B2.eval("SY.ses")&&B2.eval("S.notes.length")===5,B2.eval("S.notes.length"));
+ /* entreno editado en un dispositivo mientras el otro tenía cambios pendientes: gana la edición más reciente */
+ {const PC=device(),PH=device();await login(PC,"ent@x.com","secreto1","signup");
+  PC.w.eval('S.team.plan.push({id:"p1",d:"2026-12-08",h:"18:45",tp:"VIEJO",bl:[]});save()');await sleep(2800);
+  await login(PH,"ent@x.com","secreto1","login");await sleep(100);
+  PC.w.eval('S.team.plan[0].tp="NUEVO";save()');await sleep(2800);
+  PH.w.eval('S.well["2026-12-08"]={sl:3};save()');await sleep(2800);
+  t("el entreno editado en el PC llega al móvil aunque el móvil tuviera cambios propios",PH.w.eval("S.team.plan[0].tp")==="NUEVO"&&srv.rows["u-ent@x.com"].data.team.plan[0].tp==="NUEVO",PH.w.eval("S.team.plan[0].tp"));
+  t("y el cambio propio del móvil no se pierde",PH.w.eval('!!S.well["2026-12-08"]')&&!!srv.rows["u-ent@x.com"].data.well["2026-12-08"]);
+  PH.w.eval('S.team.plan[0].tp="DESDE MOVIL";save()');await sleep(2800);await PC.w.eval("sync(true)");await sleep(100);
+  t("y al revés: lo último editado en el móvil llega al PC",PC.w.eval("S.team.plan[0].tp")==="DESDE MOVIL",PC.w.eval("S.team.plan[0].tp"))}
  t("sin errores de JS",errs.length===0,errs.join("\n"));
  console.log("\nRESULTADO:",ok,"correctas,",bad,"fallos");process.exit(0)})();

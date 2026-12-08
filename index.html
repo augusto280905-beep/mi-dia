@@ -1171,7 +1171,10 @@ function migrate(){try{const r=localStorage.getItem("midia:v1");if(!r)return;con
  save()}catch(e){}}
 try{const r=localStorage.getItem(KEY);if(r)S=norm(JSON.parse(r));else migrate()}catch(e){}
 let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2800)}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este dispositivo")}try{syMark()}catch(e){}try{pnMark()}catch(e){}}
+/* Hora de la última edición (u) de cada elemento del equipo: al fusionar dos dispositivos gana la edición más reciente */
+let TSIG={};
+function tStamp(stamp){const now=Date.now();["plan","games","pl","ex","bd"].forEach(k=>((S.team&&S.team[k])||[]).forEach(x=>{if(!x||!x.id)return;const u=x.u;delete x.u;const g=JSON.stringify(x);if(u!=null)x.u=u;const old=TSIG[x.id];if(stamp&&(old===undefined?u==null:old!==g))x.u=now;TSIG[x.id]=g}))}
+function save(){try{tStamp(true)}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este dispositivo")}try{syMark()}catch(e){}try{pnMark()}catch(e){}}
 
 let ARM="",armT,EDIT="",RPE=0,MN=0,PRE_NEXT="",XV={en:0,fl:0,pf:0};
 const delBtn=(a,id)=>`<button class="x ${ARM===a+id?"arm":""}" data-a="${a}" data-id="${id}" aria-label="Borrar">${ARM===a+id?"¿Borrar?":"×"}</button>`;
@@ -1773,7 +1776,7 @@ function syMerge(a,b){b=norm(b);const o=norm(JSON.parse(JSON.stringify(a)));
  Object.keys(b.well).forEach(d=>{o.well[d]=Object.assign({},b.well[d],a.well[d]||{})});
  Object.keys(b.mol).forEach(d=>{const l=a.mol[d]||[],ids=new Set(l.map(x=>x.id));o.mol[d]=l.concat((b.mol[d]||[]).filter(x=>!ids.has(x.id)))});
  {const T=a.team,B=b.team;o.team=normT(JSON.parse(JSON.stringify(T)));
-  ["pl","ex","plan","bd","games"].forEach(k=>{const ids=new Set((T[k]||[]).map(x=>x.id));o.team[k]=(T[k]||[]).concat((B[k]||[]).filter(x=>!ids.has(x.id)))});
+  ["pl","ex","plan","bd","games"].forEach(k=>{const bm={};(B[k]||[]).forEach(x=>{bm[x.id]=x});const ids=new Set((T[k]||[]).map(x=>x.id));o.team[k]=(T[k]||[]).map(x=>{const y=bm[x.id];return y&&(y.u||0)>(x.u||0)?JSON.parse(JSON.stringify(y)):x}).concat((B[k]||[]).filter(x=>!ids.has(x.id)))});
   const am={};(B.att||[]).forEach(x=>{am[x.id]=JSON.parse(JSON.stringify(x))});(T.att||[]).forEach(x=>{am[x.id]=am[x.id]?Object.assign(am[x.id],{m:Object.assign({},am[x.id].m,x.m)}):JSON.parse(JSON.stringify(x))});o.team.att=Object.values(am);
   o.team.seed=T.seed||B.seed;o.team.seedEx=T.seedEx||B.seedEx;o.team.sch=T.sch||B.sch||null;o.team.del=Object.assign({},B.del,T.del);
   ["pl","ex","plan","bd","games"].forEach(k=>{o.team[k]=o.team[k].filter(x=>!o.team.del[x.id])})}
@@ -1781,7 +1784,7 @@ function syMerge(a,b){b=norm(b);const o=norm(JSON.parse(JSON.stringify(a)));
  o.obj=Object.assign({},b.obj,a.obj);o.ui=Object.assign({},b.ui,a.ui);return o}
 function syEmpty(s){return!s.notes.length&&!s.sess.length&&!s.inj.length&&!s.prev.length&&!s.marks.length&&!s.next.some(x=>!/^fx\d/.test(x.id))&&!Object.keys(s.well).length&&!Object.keys(s.mol).length}
 function syPersist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function syTake(data){setTimeout(()=>{syLast=syDig()},0);const keep={};["main","mode","f","tag","fv"].forEach(k=>keep[k]=S.ui[k]);S=norm(data);Object.assign(S.ui,keep);syPersist()}
+function syTake(data){setTimeout(()=>{syLast=syDig()},0);const keep={};["main","mode","f","tag","fv"].forEach(k=>keep[k]=S.ui[k]);S=norm(data);Object.assign(S.ui,keep);try{tStamp(false)}catch(e){}syPersist()}
 
 const SY_VIEW=["main","fv","tv","pk","mode","f","tag","td","tw","pf","pe","ec","eo","pb","ta"];
 function syDig(){const o=Object.assign({},S,{ui:Object.assign({},S.ui)});SY_VIEW.forEach(k=>{delete o.ui[k]});return JSON.stringify(o)}
@@ -1804,7 +1807,7 @@ async function sync(manual){
     SY.base=p.j[0].rev;if(v===syVer)SY.dirty=false;done=true;break}
    if(SY.base==null||row.rev!==SY.base){
     if(SY.base==null&&syEmpty(S)){syTake(row.data);SY.dirty=false;changed=true}
-    else if(SY.base==null||SY.dirty){S=syMerge(S,row.data);syPersist();SY.dirty=true;changed=true}
+    else if(SY.base==null||SY.dirty){S=syMerge(S,row.data);try{tStamp(false)}catch(e){}syPersist();SY.dirty=true;changed=true}
     else{syTake(row.data);changed=true}
     SY.base=row.rev}
    if(!SY.dirty){done=true;break}
@@ -6392,14 +6395,14 @@ const _xeSes20g=xeSes;xeSes=function(p,c){let h=_xeSes20g(p,c);if(!(p.bl||[]).le
 /* ===== v20 fin ===== */
 
 /* ---------- Arranque ---------- */
-const VER="20.3 (8 dic 2026)";
+const VER="20.4 (8 dic 2026)";
 (function init(){const T=today();["sd","md","id0","pvd","kd"].forEach(i=>$(i).value=T);
  $("st").value="";
  $("mz").innerHTML=$("iz").innerHTML=ZONAS.map(z=>`<option value="${z[0]}">${z[1]}</option>`).join("");
  $("mp").innerHTML=`<option value="">—</option>`+[1,2,3,4,5,6,7,8,9,10].map(n=>`<option>${n}</option>`).join("");
  $("kn").innerHTML=PRESET.map(p=>`<option>${p}</option>`).join("");
  $("mnp").style.gridTemplateColumns="repeat(11,1fr)";
- S.ui.main="eq";S.ui.tv="hub";teamSeed();exSeed();fxSeed();fxFix();tfxSeed();
+ S.ui.main="eq";S.ui.tv="hub";teamSeed();exSeed();fxSeed();fxFix();tfxSeed();try{tStamp(false)}catch(e){}
  if(!S.ui.v13){S.ui.v13=1;if(S.ui.np&&S.ui.np.rt==="21:30")S.ui.np.rt="23:00"}
  save();
  render();
