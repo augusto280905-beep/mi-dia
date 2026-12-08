@@ -3201,9 +3201,9 @@ const TFX=[
  [5,"2026-10-17","11:15","Berriozar A","V","Municipal de Berriozar"],
  [6,"2026-10-24","12:00","San Ignacio B","L","Dantzaleku"],
  [7,"2026-11-08","16:45","Asdefor A","L","Dantzaleku"],
- [8,"2026-11-15","","Salesianos B","V","Sarriguren (Salesianos)"],
- [10,"2026-11-28","","Inter de Pamplona","V","Colegio Amigó 1"],
- [11,"2026-12-12","","Beti Onak","L",""],
+ [8,"2026-11-15","11:30","Salesianos B","V","Sarriguren (Salesianos)"],
+ [10,"2026-11-28","17:15","Inter de Pamplona","V","Colegio Amigó 2"],
+ [11,"2026-12-13","17:30","Beti Onak","L",""],
  [12,"2026-12-19","","Gazte Berriak Ansoain","V","Ansoáin"],
  [13,"2027-01-09","","Etxarri Aranatz","L",""],
  [14,"2027-01-16","","Lagun Artea","L",""],
@@ -3223,8 +3223,12 @@ function tfxSeed(){const T=S.team;let n=0;T.del=T.del||{};
  TFX.forEach(([j,d,h,riv,loc,v])=>{const id="tf"+j;if(T.del[id])return;const venue=v||(loc==="L"?TFX_HOME:"");
   const g=T.games.find(x=>x.id===id);
   if(!g){T.games.push({id,d,h,riv,loc,gf:"",ga:"",conv:[],st:{},nt:"",xi:[],sys:"4-3-3",j,v:venue,src:"fn"});n++}
-  else{if(g.j==null)g.j=j;if(id==="tf8"&&g.src==="fn"&&g.d==="2026-11-14"){g.d="2026-11-15";n++}if(!g.v&&venue)g.v=venue}});
+  else{if(g.j==null)g.j=j;if(id==="tf8"&&g.src==="fn"&&g.d==="2026-11-14"){g.d="2026-11-15";n++}if(!g.v&&venue)g.v=venue;
+   if(g.src==="fn"){if(id==="tf11"&&g.d==="2026-12-12"){g.d=d;if(!g.h)g.h=h;n++}if(id==="tf10"&&g.v==="Colegio Amigó 1")g.v="Colegio Amigó 2";if(!g.h&&h)g.h=h}}
+  const r=TFRES[j],gg=T.games.find(x=>x.id===id);if(r&&gg&&gg.src==="fn"&&(gg.gf===""||gg.gf==null)&&(gg.ga===""||gg.ga==null)){gg.gf=r[0];gg.ga=r[1];n++}});
  return n}
+/* Resultados leídos de futnavarra.es el 8-12-2026 (goles de Alsasua, goles del rival). J2 (Mutilvera B) sin resultado en la web. */
+const TFRES={1:[1,2],3:[5,1],4:[3,2],5:[4,3],6:[5,0],7:[15,0],8:[3,1],10:[7,2]};
 
 /* ---------- Partidos: calendario de la liga + historial ---------- */
 const jTxt=g=>g.j?"J"+g.j:"";
